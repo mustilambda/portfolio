@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Read Mustansar Mahmood’s guide to reviewing and editing articles, with worked examples and a reusable editing prompt.">
+<title>Content Management Work | Mustansar Mahmood</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="192x192" href="favicon-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4ebdd;
+    --bg-rgb: 244,235,221;
+    --bg2: #ede0cc;
+    --bg2-rgb: 237,224,204;
+    --bg3: #e5d3b8;
+    --text: #1a1612;
+    --muted: #6b5e4e;
+    --accent: #c1272d;
+    --accent-rgb: 193,39,45;
+    --accent-bg: #f7dede;
+    --secondary: #8dca93;
+    --secondary-rgb: 141,202,147;
+    --border: rgba(26,22,18,0.12);
+    --nav-h: 68px;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+    --radius: 12px;
+    --transition: 0.3s ease;
+  }
+  [data-theme="dark"] {
+    --bg: #18130e; --bg-rgb: 24,19,14;
+    --bg2: #231c15; --bg2-rgb: 35,28,21;
+    --bg3: #2e2419;
+    --text: #f4ebdd; --muted: #9a8878;
+    --accent: #e03035; --accent-rgb: 224,48,53;
+    --accent-bg: #2e1112;
+    --secondary: #6db874; --secondary-rgb: 109,184,116;
+    --border: rgba(244,235,221,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans); background: var(--bg); color: var(--text);
+    line-height: 1.7; transition: background var(--transition), color var(--transition);
+    cursor: none; min-height: 100vh;
+  }
+
+  /* CURSOR */
+  #cursor {
+    position: fixed; width: 12px; height: 12px; background: var(--accent);
+    border-radius: 50%; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s;
+  }
+  #cursor-ring {
+    position: fixed; width: 38px; height: 38px;
+    border: 1.5px solid var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9998; transform: translate(-50%,-50%);
+    opacity: 0.45; transition: width 0.25s, height 0.25s, opacity 0.2s;
+  }
+  .cursor-hover #cursor { width: 22px; height: 22px; }
+  .cursor-hover #cursor-ring { width: 54px; height: 54px; opacity: 0.25; }
+
+  #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  nav, main, footer, .mobile-menu { position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 5%;
+    background: rgba(var(--bg-rgb), 0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); transition: background var(--transition);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color var(--transition); position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 2px; background: var(--accent);
+    transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .theme-btn {
+    background: none; border: 1px solid var(--border); border-radius: 50%;
+    width: 36px; height: 36px; cursor: none; font-size: 1rem; color: var(--muted);
+    transition: all var(--transition); display: flex; align-items: center; justify-content: center;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-talk {
+    background: var(--secondary); color: #fff; padding: 0.5rem 1.25rem;
+    border-radius: 50px; font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: all var(--transition);
+    box-shadow: 0 4px 14px rgba(var(--secondary-rgb),0.35);
+  }
+  .btn-talk:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(var(--secondary-rgb),0.5); }
+  .menu-btn { display: none; background: none; border: none; cursor: none; color: var(--text); font-size: 1.4rem; }
+  .mobile-menu {
+    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%; z-index: 99; flex-direction: column; gap: 1.25rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.05rem; font-weight: 500; }
+
+  /* MAIN */
+  main { padding-bottom: 6rem; }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: calc(var(--nav-h) + 5rem) 5% 4rem;
+    animation: riseUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .page-tag {
+    display: block; color: var(--accent);
+    font-size: 0.78rem; font-weight: 600; margin-bottom: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .page-header h1 {
+    font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1; letter-spacing: -0.03em; max-width: 700px;
+  }
+  .page-header h1 em { font-style: italic; color: var(--accent); }
+  .page-header p { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin-top: 1rem; line-height: 1.8; }
+
+  @keyframes riseUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.8); } }
+
+  /* TOOLS GRID */
+  .tools-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem;
+    max-width: 1100px; margin: 0 auto; padding: 0 5%;
+  }
+
+  /* TOOL CARD */
+  .tool-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: border-color 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+  }
+  .tool-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 20px 48px rgba(var(--accent-rgb),0.12);
+    transform: translateY(-5px);
+  }
+
+  .tool-card-thumb {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.5rem; position: relative; overflow: hidden;
+  }
+  .thumb-salah   { background: linear-gradient(135deg, #d3ece1 0%, #b4ddca 100%); }
+  .thumb-task    { background: linear-gradient(135deg, #fbe4d6 0%, #f3c8aa 100%); }
+  .thumb-seo     { background: linear-gradient(135deg, #fde8e8 0%, #f5c6c7 100%); }
+  .thumb-session { background: linear-gradient(135deg, #d8f0db 0%, #b3ddb8 100%); }
+  [data-theme="dark"] .thumb-salah   { background: linear-gradient(135deg, #10322a 0%, #0d231d 100%); }
+  [data-theme="dark"] .thumb-task    { background: linear-gradient(135deg, #3a2012 0%, #2e160d 100%); }
+  [data-theme="dark"] .thumb-seo     { background: linear-gradient(135deg, #3a1516 0%, #2e1112 100%); }
+  [data-theme="dark"] .thumb-session { background: linear-gradient(135deg, #1a2e1b 0%, #152315 100%); }
+  .tool-thumb-icon { font-size: 3.5rem; display: block; }
+  .tool-thumb-label {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted); opacity: 0.7;
+  }
+
+  .tool-card-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+
+  .tool-badge {
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent);
+    margin-bottom: 0.6rem; display: block;
+  }
+  .tool-card-body h2 {
+    font-family: var(--serif); font-size: 1.35rem;
+    margin-bottom: 0.6rem; line-height: 1.3;
+  }
+  .tool-card-body p {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.7;
+    flex: 1; margin-bottom: 1.5rem;
+  }
+
+  .tool-features {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem;
+  }
+  .tool-feature {
+    font-size: 0.72rem; font-weight: 500;
+    background: var(--bg3); color: var(--muted);
+    padding: 0.25rem 0.65rem; border-radius: 50px;
+    border: 1px solid var(--border);
+  }
+
+  .btn-open-tool {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--accent); color: #fff;
+    padding: 0.65rem 1.4rem; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600;
+    transition: all var(--transition); align-self: flex-start;
+    box-shadow: 0 4px 14px rgba(var(--accent-rgb),0.3);
+    text-decoration: none;
+  }
+  .btn-open-tool:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(var(--accent-rgb),0.45); }
+  .tool-card.green .btn-open-tool {
+    background: var(--secondary);
+    box-shadow: 0 4px 14px rgba(var(--secondary-rgb),0.35);
+  }
+  .tool-card.green .btn-open-tool:hover {
+    box-shadow: 0 8px 22px rgba(var(--secondary-rgb),0.5);
+  }
+  .tool-card.green .tool-badge { color: var(--secondary); }
+
+  /* FOOTER */
+  footer {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.5rem; padding: 1.5rem 5%;
+    border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .footer-copy { color: var(--muted); font-size: 0.8rem; }
+  .social-links { display: flex; gap: 0.5rem; align-items: center; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; transition: all var(--transition);
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
+  .social-link svg { display: block; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    .tools-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-right .btn-talk { display: none; }
+    .menu-btn { display: block; }
+    body { cursor: auto; }
+    #cursor, #cursor-ring { display: none; }
+    #bg-canvas { display: none; }
+    .btn-open-tool { cursor: pointer; }
+    .theme-btn, .menu-btn { cursor: pointer; }
+  }
+  .editing-guide { max-width: 54rem; margin: 0 auto; padding: calc(var(--nav-h) + 3rem) 1.5rem 4rem; position: relative; }
+  .editing-guide h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.08; margin: .4rem 0 1rem; }
+  .editing-guide header > p { margin: 0 0 1rem; }
+  .editing-guide a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  .guide-contents { border-block: 1px solid var(--border); margin: 2rem 0; padding: 1rem 0; }
+  .guide-contents ul { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; }
+  .editing-guide section { scroll-margin-top: calc(var(--nav-h) + 1.25rem); }
+  .editing-guide h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); margin: 2.75rem 0 .75rem; line-height: 1.2; }
+  .editing-guide h3 { font-size: 1.2rem; margin: 1.75rem 0 .5rem; }
+  .editing-guide h4 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
+  .editing-guide p { margin: 0 0 .85rem; line-height: 1.75; }
+  .editing-guide blockquote { margin: 0 0 1rem; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--accent); font-size: 1.2rem; font-weight: 600; }
+</style>
+<link rel="stylesheet" href="site-navigation.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Mustansar Mahmood</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li class="nav-dropdown active"><a href="portfolio.html">Portfolio <span class="nav-chevron">▼</span></a><ul class="nav-submenu"><li><a href="portfolio.html">Samples</a></li><li><a href="content-management.html" aria-current="page">Content Management Work</a></li><li><a href="tools.html">Tools</a></li></ul></li>
+    <li><a href="guides.html">Guides</a></li>
+    <li><a href="growth-expert.html">Growth Expert</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+    <a href="contact.html" class="btn-talk">Let's Talk</a>
+  </div>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <details class="mobile-portfolio"><summary>Portfolio</summary><div class="mobile-submenu"><a href="portfolio.html">Samples</a><a href="content-management.html" aria-current="page">Content Management Work</a><a href="tools.html">Tools</a></div></details>
+  <a href="guides.html">Guides</a>
+  <a href="growth-expert.html">Growth Expert</a>
+</div>
+
+<main class="editing-guide">
+  <header>
+    <span class="page-tag">Content Management Work</span>
+    <h1>Article Review and Editing Guide</h1>
+    <p>How I review drafts, check evidence and give writers feedback they can act on.</p>
+    <a href="portfolio/General-Article-Editing-Guide.docx" download>Download the Word guide</a>
+  </header>
+  <div class="guide-contents" aria-label="On this page">
+    <strong>On this page</strong>
+    <ul><li><a href="#article-purpose">Purpose and opening</a></li><li><a href="#reader-difficulty">Reader difficulties</a></li><li><a href="#evidence-and-editing">Evidence and editing</a></li><li><a href="#brief-and-review">Brief and review</a></li></ul>
+  </div>
+  <article aria-label="Editing guide">
+<section id="article-purpose" aria-labelledby="purpose-heading">
+<h2 id="purpose-heading">Purpose and opening</h2>
+<blockquote>What, exactly, would the reader misunderstand or still need to know here?</blockquote>
+<p>Read the title and the whole draft once before marking sentences. Write down who the reader is and what they came to learn, decide, do or experience. When a passage feels weak, try to finish the reader’s question. The answer tells you whether to change a word, move a sentence, verify a claim or ask the author for missing information.</p>
+<h3>Decide what this article owes its reader</h3>
+<h4>How-to article</h4>
+<p>Can someone with the stated level of experience complete the task? Look for the starting conditions, the action to take, where to take it and how to recognize success. Introduce a condition before the step it changes.</p>
+<h4>Explainer or analysis</h4>
+<p>Can the reader explain how or why something happens after reading? Trace the connection between the main ideas. Define unfamiliar terms when readers first need them. Use a worked example if the jump from principle to result is difficult to follow.</p>
+<h4>Comparison or buying guide</h4>
+<p>What decision does the reader face? Identify the options, the criteria and the conditions under which a different choice makes sense. Compare like with like. For instance, two prices become comparable only once the reader knows what each includes and the period it covers.</p>
+<h4>Opinion or reported feature</h4>
+<p>For opinion, identify the position and test whether its reasons support it. For reporting, check attribution and distinguish what a source observed from what they inferred. A scene can carry the opening. Give readers enough orientation to follow it while preserving a deliberate reveal.</p>
+<h3>Read the opening in context</h3>
+<p>Ask what the first paragraph contributes. A definition may help a beginner, a direct answer may serve a returning user, and a scene may give a feature its stakes. Trim a general opening when the next paragraph already gives the reader a clearer place to begin.</p>
+</section>
+<section id="reader-difficulty">
+<h2>Diagnose the reader’s difficulty</h2>
+<h3>Keep the reader in the right role</h3>
+<p>Follow the subject of each instruction. In an article for applicants, “verify the applicant’s identity” assigns the reviewer’s job to the reader. If the applicant needs to prepare for that check, describe their part. If the passage explains the review process, name the reviewer. Apply the same test when a draft moves between customer and provider or beginner and specialist.</p>
+<h3>Locate the first missing link</h3>
+<p>“These changes improved results” can raise three separate questions. Which changes? Which results? Compared with when? Read the preceding and following paragraphs before adding an explanation. If the previous sentence already names the changes, replace “these” with their name. If no result is given, ask for the measure and comparison period.</p>
+<h3>Test instructions by following them</h3>
+<p>Picture the intended reader carrying out the instruction with what the article has provided so far. “Check your reports for errors” describes the goal. A first-time reader may still need to know where to obtain the reports, which entries to compare and how to recognize a discrepancy. Supply the missing detail from a reliable source. If the article already explains access, point back to it and address the comparison.</p>
+<h3>Make examples earn their place</h3>
+<p>“Vendor A scores 4/5.” A reader cannot tell whether this is an overall score or a rating for one criterion. If the scoring sheet confirms the criterion, change the line to “Vendor A scores 4/5 for implementation and support.” If the purpose is to teach the scoring method, also show which evidence earned the fourth point. The first edit identifies the result. The second teaches someone to reproduce it.</p>
+<h3>Put the answer where the reader needs it</h3>
+<p>Move a prerequisite above the choice it affects. Define a technical term at first use if the audience needs it. In a feature, distinguish curiosity about what happens next from confusion about what has already happened. Keep a later reminder when it helps the reader interpret a new development or carry out a step.</p>
+</section>
+<section id="evidence-and-editing">
+<h2>Check evidence and preserve the writing</h2>
+<h3>Verify the claim the sentence actually makes</h3>
+<p>Check names, dates, figures, quotations and requirements against sources that can establish them. Use the original dataset for a statistic, the issuing organization for a rule and current official documentation for product instructions. Match the time period, region, population or version to the draft. For a quotation, read enough of the original exchange to confirm its meaning and attribution.</p>
+<p>Words such as “must,” “most,” “best” and “guarantees” carry their own burden of proof. If one organization requires a document, name that organization. Changing “always” to “often” still leaves a frequency claim to support. Where evidence is missing, identify the specific question the author or source must settle.</p>
+<h3>Test the inference between facts</h3>
+<p>Suppose a draft says, “The redesign increased sign-ups.” Before-and-after counts alone establish that sign-ups rose after the redesign. They do not isolate its effect. If timing is all the author can demonstrate, “Sign-ups rose after the redesign” preserves the finding. Also check for overlapping alternatives, mismatched denominators and conclusions that ignore an exception mentioned earlier.</p>
+<h3>Check the procedure against its source</h3>
+<p>Confirm prerequisites, control names, step order and expected outcome for the relevant setting. Where an outline prescribes a sequence that conflicts with current instructions, identify the exact disputed step, link the official source and explain what needs correction. Say whether you checked documentation or actually tested the procedure.</p>
+<h3>Choose the smallest sufficient edit</h3>
+<p>Fix an unclear pronoun by naming its subject. Move an existing explanation if it arrives too late. Rewrite a paragraph when its reasoning or order makes a smaller fix ineffective. Retain the author’s rhythm, humor, dialect and specialist vocabulary when they serve the audience. Remove repetition when the later passage does no new work.</p>
+<p>Before accepting an edit, ask what the reader can now understand, trust or do that they could not before. If the only answer is that you prefer the new phrasing, leave the original.</p>
+</section>
+<section id="brief-and-review">
+<h2>Apply the brief and return the review</h2>
+<h3>Run the checks the assignment calls for</h3>
+<p>Outline. If headings or steps are fixed, compare wording, sequence and coverage exactly. Identify missing items, additions and omissions. For a flexible outline, explain the effect of a deviation on the article. With no outline, use the title and reader’s purpose as the coverage test.</p>
+<p>Length and FAQs. When counts are requested, use a word counter and follow the brief’s rules. If counting rules are unspecified, count the introduction, body, lists, steps and conclusion. Exclude headings, FAQs and non-body material such as captions. Report each FAQ answer separately, excluding its question. Apply limits such as 1,500 body words or 45 words per answer only when the assignment sets them.</p>
+<p>House style and scoring. Check any specified language variety, terminology, formatting and source requirements. Give a numerical compliance score only when requested, using the assigned scale and a brief rationale. Identify requirements you could not assess.</p>
+<h3>Give feedback the author can act on</h3>
+<p>Lead with the issue that most affects the reader. For each material finding, identify the section, quote the exact passage, describe the difficulty and give the smallest workable correction. For missing information, name the insertion point. Attach the source to each factual correction. Mark unresolved claims “needs verification” and say what evidence would settle them. Group recurring instances and finish with the priority fixes. If the draft is ready, say so.</p>
+<h3>Reusable editing prompt</h3>
+<p>Use the attached guide to review the article below. First identify its audience, genre and purpose. Report only issues whose effect on the reader or compliance with the brief you can explain. For each, give the location, exact wording, reader’s question and smallest supported fix. Preserve the author’s voice. Apply counts, fixed headings, FAQ limits and scoring as specified in the brief.</p>
+<p>Mode: [Review only / Review and edit]</p>
+<p>Article and title: [Paste the complete draft]</p>
+<p>Brief: [Audience, purpose, outline, fixed wording or steps, style and limits]</p>
+<p>References: [Source links, relevant region, date or product version]</p>
+<p>In review and edit mode, follow the findings with a clean revised article. Recheck affected claims, headings, steps and any required counts. Label original and revised counts clearly. Keep unresolved questions outside the clean draft.</p>
+</section>
+  </article>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="social-links">
+    <a href="https://linkedin.com/in/mustansarmahmood" target="_blank" class="social-link" title="LinkedIn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://wa.me/923000853448" target="_blank" class="social-link" title="WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a href="mailto:itsmustansarmahmood@gmail.com" class="social-link" title="Email">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">© 2026 Mustansar Mahmood. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleTheme() {
+  const h = document.documentElement, dark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.querySelector('.theme-btn').textContent = dark ? '🌙' : '☀️';
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+}
+(function() {
+  const s = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', s);
+  const b = document.querySelector('.theme-btn');
+  if (b) b.textContent = s === 'dark' ? '☀️' : '🌙';
+})();
+
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 120);
+      fadeObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+if (!isMobile) {
+  let cx = -200, cy = -200, rx = -200, ry = -200;
+  const dot = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+  (function loop() {
+    if (dot) { dot.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`; }
+    rx += (cx - rx) * 0.12; ry += (cy - ry) * 0.12;
+    if (ring) { ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`; }
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.tool-card').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  /* BG CANVAS */
+  (function() {
+    const cv = document.getElementById('bg-canvas'), ctx = cv.getContext('2d');
+    let W, H;
+    function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+    const words = ['SEO','#1','RANK','WRITE','BLOG','COPY','LEAD','EDIT','SERP','CTR','KPI','CRO','DRAFT','LINK','H1','ROI','SOCIAL','AI'];
+    const particles = [];
+    for (let i = 0; i < 32; i++) {
+      const isW = Math.random() > 0.42;
+      particles.push({ x: Math.random()*1600, y: Math.random()*1000, vx: (Math.random()-.5)*.22, vy: (Math.random()-.5)*.22, alpha: Math.random()*.09+.03, size: isW?(Math.random()*6+8):(Math.random()*3+2), word: isW?words[Math.floor(Math.random()*words.length)]:null, rot: Math.random()*Math.PI*2, rotV: (Math.random()-.5)*.003 });
+    }
+    let mx = 800, my = 500;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+    function draw() {
+      ctx.clearRect(0,0,W,H);
+      const aC = isDark()?'224,48,53':'193,39,45', gC = isDark()?'109,184,116':'141,202,147';
+      particles.forEach(p => {
+        p.x+=p.vx; p.y+=p.vy; p.rot+=p.rotV;
+        if(p.x<-80)p.x=W+80; if(p.x>W+80)p.x=-80; if(p.y<-80)p.y=H+80; if(p.y>H+80)p.y=-80;
+        const dx=p.x-mx, dy=p.y-my, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<140){const f=(140-d)/140*.45; p.x+=(dx/d)*f; p.y+=(dy/d)*f;}
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.globalAlpha=p.alpha;
+        if(p.word){ctx.font=`600 ${p.size}px 'Plus Jakarta Sans',sans-serif`; ctx.fillStyle=`rgba(${aC},1)`; ctx.fillText(p.word,0,0);}
+        else{ctx.beginPath(); ctx.arc(0,0,p.size,0,Math.PI*2); ctx.fillStyle=`rgba(${gC},1)`; ctx.fill();}
+        ctx.restore();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+}
+</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
