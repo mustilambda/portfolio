@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Read Mustansar Mahmood’s guide to reviewing and editing articles, with worked examples and a reusable editing prompt.">
+<meta name="description" content="Read Mustansar Mahmood’s guide to reviewing and editing articles, using AI for the first pass and editorial judgment for the final decisions.">
 <title>Content Management Work | Mustansar Mahmood</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="192x192" href="favicon-192x192.png">
@@ -251,8 +251,15 @@
   .editing-guide h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.08; margin: .4rem 0 1rem; }
   .editing-guide header > p { margin: 0 0 1rem; }
   .editing-guide a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-  .guide-contents { border-block: 1px solid var(--border); margin: 2rem 0; padding: 1rem 0; }
-  .guide-contents ul { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; }
+  body, .nav-logo, .editing-guide *, .editing-guide button { font-family: var(--sans); }
+  .guide-contents { max-width: 35rem; margin: 2rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 1.15rem; background: var(--bg); }
+  .editing-guide .guide-contents h2 { margin: 0 .25rem .75rem; font-size: 1rem; }
+  .guide-contents ol { display: grid; gap: .3rem; list-style: none; padding: 0; margin: 0; }
+  .guide-contents a { display: grid; grid-template-columns: auto 1fr auto; gap: .65rem; align-items: center; padding: .6rem; border-radius: .7rem; color: var(--text); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  .guide-contents a:hover, .guide-contents a:focus-visible, .guide-contents a[aria-current="location"] { background: rgba(var(--accent-rgb), .09); color: var(--accent); }
+  .step-number { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid var(--border); border-radius: 50%; }
+  .step-arrow { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .editing-guide section { scroll-margin-top: calc(var(--nav-h) + 1.25rem); }
   .editing-guide h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); margin: 2.75rem 0 .75rem; line-height: 1.2; }
   .editing-guide h3 { font-size: 1.2rem; margin: 1.75rem 0 .5rem; }
@@ -297,72 +304,48 @@
   <header>
     <span class="page-tag">Content Management Work</span>
     <h1>Article Review and Editing Guide</h1>
-    <p>How I review drafts, check evidence and give writers feedback they can act on.</p>
+    <p>I use AI for the first pass, then make the editorial decisions myself.</p>
     <a href="portfolio/General-Article-Editing-Guide.docx" download>Download the Word guide</a>
   </header>
-  <div class="guide-contents" aria-label="On this page">
-    <strong>On this page</strong>
-    <ul><li><a href="#article-purpose">Purpose and opening</a></li><li><a href="#reader-difficulty">Reader difficulties</a></li><li><a href="#evidence-and-editing">Evidence and editing</a></li><li><a href="#brief-and-review">Brief and review</a></li></ul>
+<div class="guide-contents">
+    <h2 id="guide-contents-title">On this page</h2>
+    <ol aria-labelledby="guide-contents-title">
+      <li><a href="#ai-review"><span class="step-number" aria-hidden="true">1</span><span>Run the first review with AI</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#editorial-review"><span class="step-number" aria-hidden="true">2</span><span>Apply my editorial judgment</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#final-review"><span class="step-number" aria-hidden="true">3</span><span>Review the revision and give feedback</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+    </ol>
   </div>
   <article aria-label="Editing guide">
-<section id="article-purpose" aria-labelledby="purpose-heading">
-<h2 id="purpose-heading">Purpose and opening</h2>
-<blockquote>What, exactly, would the reader misunderstand or still need to know here?</blockquote>
-<p>Read the title and the whole draft once before marking sentences. Write down who the reader is and what they came to learn, decide, do or experience. When a passage feels weak, try to finish the reader’s question. The answer tells you whether to change a word, move a sentence, verify a claim or ask the author for missing information.</p>
-<h3>Decide what this article owes its reader</h3>
-<h4>How-to article</h4>
-<p>Can someone with the stated level of experience complete the task? Look for the starting conditions, the action to take, where to take it and how to recognize success. Introduce a condition before the step it changes.</p>
-<h4>Explainer or analysis</h4>
-<p>Can the reader explain how or why something happens after reading? Trace the connection between the main ideas. Define unfamiliar terms when readers first need them. Use a worked example if the jump from principle to result is difficult to follow.</p>
-<h4>Comparison or buying guide</h4>
-<p>What decision does the reader face? Identify the options, the criteria and the conditions under which a different choice makes sense. Compare like with like. For instance, two prices become comparable only once the reader knows what each includes and the period it covers.</p>
-<h4>Opinion or reported feature</h4>
-<p>For opinion, identify the position and test whether its reasons support it. For reporting, check attribution and distinguish what a source observed from what they inferred. A scene can carry the opening. Give readers enough orientation to follow it while preserving a deliberate reveal.</p>
-<h3>Read the opening in context</h3>
-<p>Ask what the first paragraph contributes. A definition may help a beginner, a direct answer may serve a returning user, and a scene may give a feature its stakes. Trim a general opening when the next paragraph already gives the reader a clearer place to begin.</p>
-</section>
-<section id="reader-difficulty">
-<h2>Diagnose the reader’s difficulty</h2>
-<h3>Keep the reader in the right role</h3>
-<p>Follow the subject of each instruction. In an article for applicants, “verify the applicant’s identity” assigns the reviewer’s job to the reader. If the applicant needs to prepare for that check, describe their part. If the passage explains the review process, name the reviewer. Apply the same test when a draft moves between customer and provider or beginner and specialist.</p>
-<h3>Locate the first missing link</h3>
-<p>“These changes improved results” can raise three separate questions. Which changes? Which results? Compared with when? Read the preceding and following paragraphs before adding an explanation. If the previous sentence already names the changes, replace “these” with their name. If no result is given, ask for the measure and comparison period.</p>
-<h3>Test instructions by following them</h3>
-<p>Picture the intended reader carrying out the instruction with what the article has provided so far. “Check your reports for errors” describes the goal. A first-time reader may still need to know where to obtain the reports, which entries to compare and how to recognize a discrepancy. Supply the missing detail from a reliable source. If the article already explains access, point back to it and address the comparison.</p>
-<h3>Make examples earn their place</h3>
-<p>“Vendor A scores 4/5.” A reader cannot tell whether this is an overall score or a rating for one criterion. If the scoring sheet confirms the criterion, change the line to “Vendor A scores 4/5 for implementation and support.” If the purpose is to teach the scoring method, also show which evidence earned the fourth point. The first edit identifies the result. The second teaches someone to reproduce it.</p>
-<h3>Put the answer where the reader needs it</h3>
-<p>Move a prerequisite above the choice it affects. Define a technical term at first use if the audience needs it. In a feature, distinguish curiosity about what happens next from confusion about what has already happened. Keep a later reminder when it helps the reader interpret a new development or carry out a step.</p>
-</section>
-<section id="evidence-and-editing">
-<h2>Check evidence and preserve the writing</h2>
-<h3>Verify the claim the sentence actually makes</h3>
-<p>Check names, dates, figures, quotations and requirements against sources that can establish them. Use the original dataset for a statistic, the issuing organization for a rule and current official documentation for product instructions. Match the time period, region, population or version to the draft. For a quotation, read enough of the original exchange to confirm its meaning and attribution.</p>
-<p>Words such as “must,” “most,” “best” and “guarantees” carry their own burden of proof. If one organization requires a document, name that organization. Changing “always” to “often” still leaves a frequency claim to support. Where evidence is missing, identify the specific question the author or source must settle.</p>
-<h3>Test the inference between facts</h3>
-<p>Suppose a draft says, “The redesign increased sign-ups.” Before-and-after counts alone establish that sign-ups rose after the redesign. They do not isolate its effect. If timing is all the author can demonstrate, “Sign-ups rose after the redesign” preserves the finding. Also check for overlapping alternatives, mismatched denominators and conclusions that ignore an exception mentioned earlier.</p>
-<h3>Check the procedure against its source</h3>
-<p>Confirm prerequisites, control names, step order and expected outcome for the relevant setting. Where an outline prescribes a sequence that conflicts with current instructions, identify the exact disputed step, link the official source and explain what needs correction. Say whether you checked documentation or actually tested the procedure.</p>
-<h3>Choose the smallest sufficient edit</h3>
-<p>Fix an unclear pronoun by naming its subject. Move an existing explanation if it arrives too late. Rewrite a paragraph when its reasoning or order makes a smaller fix ineffective. Retain the author’s rhythm, humor, dialect and specialist vocabulary when they serve the audience. Remove repetition when the later passage does no new work.</p>
-<p>Before accepting an edit, ask what the reader can now understand, trust or do that they could not before. If the only answer is that you prefer the new phrasing, leave the original.</p>
-</section>
-<section id="brief-and-review">
-<h2>Apply the brief and return the review</h2>
-<h3>Run the checks the assignment calls for</h3>
-<p>Outline. If headings or steps are fixed, compare wording, sequence and coverage exactly. Identify missing items, additions and omissions. For a flexible outline, explain the effect of a deviation on the article. With no outline, use the title and reader’s purpose as the coverage test.</p>
-<p>Length and FAQs. When counts are requested, use a word counter and follow the brief’s rules. If counting rules are unspecified, count the introduction, body, lists, steps and conclusion. Exclude headings, FAQs and non-body material such as captions. Report each FAQ answer separately, excluding its question. Apply limits such as 1,500 body words or 45 words per answer only when the assignment sets them.</p>
-<p>House style and scoring. Check any specified language variety, terminology, formatting and source requirements. Give a numerical compliance score only when requested, using the assigned scale and a brief rationale. Identify requirements you could not assess.</p>
-<h3>Give feedback the author can act on</h3>
-<p>Lead with the issue that most affects the reader. For each material finding, identify the section, quote the exact passage, describe the difficulty and give the smallest workable correction. For missing information, name the insertion point. Attach the source to each factual correction. Mark unresolved claims “needs verification” and say what evidence would settle them. Group recurring instances and finish with the priority fixes. If the draft is ready, say so.</p>
-<h3>Reusable editing prompt</h3>
-<p>Use the attached guide to review the article below. First identify its audience, genre and purpose. Report only issues whose effect on the reader or compliance with the brief you can explain. For each, give the location, exact wording, reader’s question and smallest supported fix. Preserve the author’s voice. Apply counts, fixed headings, FAQ limits and scoring as specified in the brief.</p>
-<p>Mode: [Review only / Review and edit]</p>
-<p>Article and title: [Paste the complete draft]</p>
-<p>Brief: [Audience, purpose, outline, fixed wording or steps, style and limits]</p>
-<p>References: [Source links, relevant region, date or product version]</p>
-<p>In review and edit mode, follow the findings with a clean revised article. Recheck affected claims, headings, steps and any required counts. Label original and revised counts clearly. Keep unresolved questions outside the clean draft.</p>
-</section>
+    <blockquote>What, exactly, would the reader misunderstand or still need to know here?</blockquote>
+    <section id="ai-review">
+      <h2>1. Run the first review with AI</h2>
+      <h3>Give it the editorial brief</h3>
+      <p>I include the draft, outline, intended reader, search intent, house style and a few approved samples. I ask for findings tied to specific passages so I can review each point against the original.</p>
+      <h3>Check the outline and intent</h3>
+      <p>AI maps the draft to the outline and flags missing sections, duplicate coverage and material that drifts from the brief. It checks whether the introduction answers the reader’s main question, whether each section earns its place and whether the article supports the decision or task it promises.</p>
+      <h3>Check grammar, tone and voice</h3>
+      <p>AI flags grammar, punctuation, awkward phrasing, inconsistent terminology and shifts in tone. I ask it to compare the draft with approved samples and point to exact differences, such as an unexplained term or a switch from direct instructions to promotional copy.</p>
+      <h3>Surface gaps and claims to verify</h3>
+      <p>The first pass flags unsupported assertions, unclear comparisons, missing prerequisites and examples whose reasoning is hard to follow. It can suggest what evidence would settle each question. Those flags become my review queue.</p>
+    </section>
+    <section id="editorial-review">
+      <h2>2. Apply my editorial judgment</h2>
+      <h3>Decide what the reader needs at that point</h3>
+      <p>I read the AI feedback alongside the draft and decide whether each flag points to a real problem. A comparison may need a clearer criterion. A how-to may need a condition stated before the step it affects. A feature can hold back a detail if readers can still follow what has happened.</p>
+      <h3>Check the nuance behind the wording</h3>
+      <p>If advice written for an applicant says “verify the applicant’s identity,” I check who performs that action and what the reader can actually do. If an example gives a vendor 4/5, I name the scoring criterion and check whether the example gives the reader enough evidence to understand the score.</p>
+      <h3>Verify the evidence and the inference</h3>
+      <p>I check material claims against the original source, including the relevant date, scope or product version. If sign-ups rose after a redesign, I check what supports attributing the increase to the redesign. Where the evidence establishes timing, I keep the wording to timing.</p>
+      <h3>Make the smallest edit that solves it</h3>
+      <p>I decide whether the passage needs a word changed, a condition moved, an example expanded or a paragraph rebuilt. I keep technical terms and turns of phrase that fit the reader and sound like the writer. If a suggested change solves no reader problem, I leave the passage alone.</p>
+    </section>
+    <section id="final-review">
+      <h2>3. Review the revision and give feedback</h2>
+      <h3>Read through the revised draft</h3>
+      <p>I check transitions, reread the opening against the title and walk through any steps in order. If the brief calls for fixed headings, word limits or FAQ lengths, I check those against the final draft.</p>
+      <h3>Explain the edit so the writer can act on it</h3>
+      <p>I point to the passage, explain what the reader would misunderstand and show the smallest fix. I attach a source when a factual correction depends on it and list anything that still needs verification separately.</p>
+    </section>
   </article>
 </main>
 
@@ -461,5 +444,32 @@ if (!isMobile) {
 </script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
+<script>
+  (() => {
+    const links = [...document.querySelectorAll('.guide-contents a')];
+    const headings = links.map(link => document.getElementById(link.hash.slice(1)));
+    const updateCurrentStep = () => {
+      const readingLine = Math.max(120, window.innerHeight * 0.28);
+      const current = headings.reduce((index, section, step) =>
+        section.getBoundingClientRect().top <= readingLine ? step : index, -1);
+      links.forEach((link, step) => {
+        if (step === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    let framePending = false;
+    const refresh = () => {
+      if (framePending) return;
+      framePending = true;
+      requestAnimationFrame(() => {
+        updateCurrentStep();
+        framePending = false;
+      });
+    };
+    window.addEventListener('scroll', refresh, { passive: true });
+    window.addEventListener('resize', refresh);
+    updateCurrentStep();
+  })();
+</script>
 </body>
 </html>
