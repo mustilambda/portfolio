@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mustansar Mahmood — CV & Resume. Content Marketing Manager & Senior SEO Writer.">
+<meta name="description" content="Mustansar Mahmood — CV and résumé for organic growth strategy, content management, and senior SEO writing roles.">
 <title>CV — Mustansar Mahmood</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -413,7 +413,7 @@
   <details class="mobile-portfolio"><summary>Portfolio</summary><div class="mobile-submenu"><a href="portfolio.html">Samples</a><a href="tools.html">Tools</a></div></details>
   <a href="guides.html">Guides</a>
   <a href="growth-expert.html">Growth Expert</a>
-  <a href="cv-content-lead.pdf" download class="btn-download" style="margin-top:0.5rem;justify-content:center">⬇ Download CV</a>
+  <a href="cv-strategist.pdf" download id="cv-mobile-dl" class="btn-download" style="margin-top:0.5rem;justify-content:center">⬇ Download CV</a>
 </div>
 
 <!-- MAIN CONTENT -->
@@ -424,7 +424,7 @@
     <div class="cv-header-left">
       <span class="cv-page-tag">Curriculum Vitae</span>
       <h1 class="cv-page-title">Mustansar <em>Mahmood</em></h1>
-      <p class="cv-page-sub">Content Marketing Manager &amp; Senior SEO Writer · Lahore, Pakistan</p>
+      <p class="cv-page-sub">Content-Led Growth Strategist · Lahore, Pakistan</p>
     </div>
     <div class="cv-actions">
       <span class="mag">
@@ -438,7 +438,17 @@
   <!-- CV Role Selector -->
   <div class="cv-selector">
 
-    <div class="cv-role-card active" data-pdf="cv-content-lead.pdf" onclick="selectCV(this)">
+    <div class="cv-role-card active" data-pdf="cv-strategist.pdf" onclick="selectCV(this)">
+      <span class="cv-role-tag">Strategy &amp; Growth</span>
+      <div class="cv-role-title">Content-Led Growth Strategist</div>
+      <p class="cv-role-desc">Best for strategy, growth, and SEO/AEO/GEO roles. Highlights 1M+ organic visits, 900+ leads, and cross-channel content systems.</p>
+      <div class="cv-role-actions">
+        <button class="cv-btn-view" onclick="event.stopPropagation();selectCV(this.closest('.cv-role-card'))">👁 View CV</button>
+        <a href="cv-strategist.pdf" download class="cv-btn-dl" onclick="event.stopPropagation()">⬇ Download</a>
+      </div>
+    </div>
+
+    <div class="cv-role-card" data-pdf="cv-content-lead.pdf" onclick="selectCV(this)">
       <span class="cv-role-tag">Management &amp; Leadership</span>
       <div class="cv-role-title">Content Manager &amp; SEO Lead</div>
       <p class="cv-role-desc">Best for content management, team lead, and editorial director roles. Highlights team-building, SOPs, and client delivery.</p>
@@ -458,16 +468,6 @@
       </div>
     </div>
 
-    <div class="cv-role-card" data-pdf="cv-strategist.pdf" onclick="selectCV(this)">
-      <span class="cv-role-tag">Strategy &amp; Growth</span>
-      <div class="cv-role-title">Content-Led Growth Strategist</div>
-      <p class="cv-role-desc">Best for strategy, growth, and SEO/AEO/GEO roles. Highlights 1M+ organic visits, 900+ leads, and cross-channel content systems.</p>
-      <div class="cv-role-actions">
-        <button class="cv-btn-view" onclick="event.stopPropagation();selectCV(this.closest('.cv-role-card'))">👁 View CV</button>
-        <a href="cv-strategist.pdf" download class="cv-btn-dl" onclick="event.stopPropagation()">⬇ Download</a>
-      </div>
-    </div>
-
   </div>
 
   <!-- PDF Viewer -->
@@ -476,24 +476,24 @@
       <div class="cv-toolbar-info">
         <div class="cv-toolbar-dot"></div>
         <span class="cv-toolbar-label">CV &nbsp;·&nbsp;</span>
-        <span class="cv-toolbar-name" id="cv-active-label">Content Manager &amp; SEO Lead</span>
+        <span class="cv-toolbar-name" id="cv-active-label">Content-Led Growth Strategist</span>
       </div>
       <div class="cv-toolbar-actions">
-        <a href="cv-content-lead.pdf" download class="cv-tb-btn" id="cv-dl-btn">⬇ Download</a>
+        <a href="cv-strategist.pdf" download class="cv-tb-btn" id="cv-dl-btn">⬇ Download</a>
         <button onclick="printCV()" class="cv-tb-btn">🖨 Print</button>
-        <a href="cv-content-lead.pdf" target="_blank" class="cv-tb-btn" id="cv-open-btn">↗ Open</a>
+        <a href="cv-strategist.pdf" target="_blank" class="cv-tb-btn" id="cv-open-btn">↗ Open</a>
       </div>
     </div>
     <iframe
       class="cv-embed"
       id="cv-embed-frame"
-      src="cv-content-lead.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH"
+      src="cv-strategist.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH"
       title="Mustansar Mahmood — CV"
       type="application/pdf"
     ></iframe>
     <div class="cv-fallback" id="cv-fallback">
       <p>Your browser doesn't support inline PDF viewing.</p>
-      <a href="cv-content-lead.pdf" download class="btn-download" id="cv-fallback-dl">⬇ Download CV Instead</a>
+      <a href="cv-strategist.pdf" download class="btn-download" id="cv-fallback-dl">⬇ Download CV Instead</a>
     </div>
   </div>
 
@@ -570,6 +570,7 @@ function selectCV(card){
   if(frame) frame.src=pdf+'#toolbar=0&navpanes=0&scrollbar=1&view=FitH';
   const dlBtn=document.getElementById('cv-dl-btn');
   if(dlBtn){dlBtn.href=pdf;}
+  document.getElementById('cv-mobile-dl').href=pdf;
   const openBtn=document.getElementById('cv-open-btn');
   if(openBtn){openBtn.href=pdf;}
   const activeLabel=document.getElementById('cv-active-label');
@@ -585,7 +586,7 @@ function printCV(){
     try{ frame.contentWindow.print(); return; } catch(e){}
   }
   const active=document.querySelector('.cv-role-card.active');
-  const pdf=active?active.getAttribute('data-pdf'):'cv-content-lead.pdf';
+  const pdf=active?active.getAttribute('data-pdf'):'cv-strategist.pdf';
   window.open(pdf,'_blank');
 }
 
