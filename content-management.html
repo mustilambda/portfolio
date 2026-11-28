@@ -266,6 +266,13 @@
   .editing-guide h4 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
   .editing-guide p { margin: 0 0 .85rem; line-height: 1.75; }
   .editing-guide blockquote { margin: 0 0 1rem; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--accent); font-size: 1.2rem; font-weight: 600; }
+  .writer-guides { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .writer-guides ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+  .writer-guides a { display: block; height: 100%; padding: 1rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--bg); text-decoration: none; color: var(--text); }
+  .writer-guides a:is(:hover,:focus-visible) { border-color: var(--accent); }
+  .writer-guides a strong { color: var(--accent); }
+  .writer-guides a span { display: block; margin-top: .35rem; line-height: 1.55; font-size: .9rem; }
+  @media (max-width: 540px) { .writer-guides ul { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="site-navigation.css">
 </head>
@@ -306,6 +313,7 @@
     <h1>Article Review and Editing Guide</h1>
     <p>I use AI for the first pass, then make the editorial decisions myself.</p>
     <a href="portfolio/General-Article-Editing-Guide.docx" download>Download the Word guide</a>
+    <p><a href="#writer-guides">Browse guides for writers</a></p>
   </header>
 <div class="guide-contents">
     <h2 id="guide-contents-title">On this page</h2>
@@ -347,6 +355,15 @@
       <p>I point to the passage, explain what the reader would misunderstand and show the smallest fix. I attach a source when a factual correction depends on it and list anything that still needs verification separately.</p>
     </section>
   </article>
+    <section class="writer-guides" id="writer-guides">
+      <h2>Guides for writers</h2>
+      <ul>
+        <li><a href="writer-guide-cold-email.html"><strong>How to write a cold email</strong><span>Give the recipient a reason to read, a reason to believe you, and a clear way to reply.</span></a></li>
+        <li><a href="writer-guide-content-outlines.html"><strong>How to build an evidence-led content outline</strong><span>Turn reader questions, primary sources and existing site content into a brief another writer can use.</span></a></li>
+        <li><a href="writer-guide-community-promotion.html"><strong>How to promote a brand in online communities</strong><span>Find useful questions to answer and contribute in a way that respects the community and makes your affiliation clear.</span></a></li>
+        <li><a href="writer-guide-two-hour-copy.html"><strong>A two-hour workflow for writing copy</strong><span>Use a timed first pass to turn a brief into a draft with a clear offer, evidence and next action.</span></a></li>
+      </ul>
+    </section>
 </main>
 
 <!-- FOOTER -->
