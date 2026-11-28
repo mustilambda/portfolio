@@ -266,6 +266,8 @@
   .editing-guide h4 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
   .editing-guide p { margin: 0 0 .85rem; line-height: 1.75; }
   .editing-guide blockquote { margin: 0 0 1rem; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--accent); font-size: 1.2rem; font-weight: 600; }
+  .editing-guide article ul, .editing-guide article ol { margin: 0 0 1.15rem; padding-inline-start: 1.6rem; line-height: 1.7; }
+  .editing-guide article li + li { margin-top: .25rem; }
 </style>
 <link rel="stylesheet" href="site-navigation.css">
 </head>
@@ -309,33 +311,306 @@
   <div class="guide-contents">
     <h2 id="guide-contents-title">On this page</h2>
     <ol aria-labelledby="guide-contents-title">
-      <li><a href="#step-1"><span class="step-number" aria-hidden="true">1</span><span>Define the page’s job</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="#step-2"><span class="step-number" aria-hidden="true">2</span><span>Research intent and find a gap</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="#step-3"><span class="step-number" aria-hidden="true">3</span><span>Build a source and link map</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="#step-4"><span class="step-number" aria-hidden="true">4</span><span>Write instructions for each section</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="#step-5"><span class="step-number" aria-hidden="true">5</span><span>Review and approve the brief</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-1"><span class="step-number" aria-hidden="true">1</span><span>Purpose</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-2"><span class="step-number" aria-hidden="true">2</span><span>Scope</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-3"><span class="step-number" aria-hidden="true">3</span><span>Required inputs</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-4"><span class="step-number" aria-hidden="true">4</span><span>Research workstreams</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-5"><span class="step-number" aria-hidden="true">5</span><span>Evidence classification</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-6"><span class="step-number" aria-hidden="true">6</span><span>Determine the page role before outlining</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-7"><span class="step-number" aria-hidden="true">7</span><span>Search-intent and cannibalization map</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-8"><span class="step-number" aria-hidden="true">8</span><span>Outline construction standard</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-9"><span class="step-number" aria-hidden="true">9</span><span>Content-specific E-E-A-T standard</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-10"><span class="step-number" aria-hidden="true">10</span><span>Site-integrity escalation standard</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-11"><span class="step-number" aria-hidden="true">11</span><span>First internal review</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-12"><span class="step-number" aria-hidden="true">12</span><span>Independent external-AI review</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-13"><span class="step-number" aria-hidden="true">13</span><span>Review-disposition process</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-14"><span class="step-number" aria-hidden="true">14</span><span>Second review trigger</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-15"><span class="step-number" aria-hidden="true">15</span><span>Final outline quality check</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-16"><span class="step-number" aria-hidden="true">16</span><span>Definition of done</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-17"><span class="step-number" aria-hidden="true">17</span><span>Standard final deliverable structure</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#step-18"><span class="step-number" aria-hidden="true">18</span><span>Core operating principle</span><span class="step-arrow" aria-hidden="true">↗</span></a></li>
     </ol>
   </div>
   <article aria-label="How to build an evidence-led content outline">
     <section id="step-1">
-      <h2>1. Define the page’s job</h2>
-      <p>Record the reader, what they already know and the decision or task the page will support. Confirm the market, the business’s role, the intended next action and which claims it can document. Mark unknowns explicitly. Decide whether this belongs on a standalone page, a hub or an existing page.</p>
+      <h2>1. Purpose</h2>
+      <p>This standard defines how to create accurate, search-aligned, commercially useful content outlines for technical, regulated, scientific, pharmaceutical, manufacturing, and B2B subjects.</p>
+      <p>It is designed to ensure that every outline:</p>
+      <ul><li>Serves a precisely defined decision-maker.</li><li>Reflects demonstrable search and buyer intent.</li><li>Uses competitors for topic discovery without relying on them as authorities.</li><li>Includes verified internal-link opportunities.</li><li>Uses authoritative primary sources for factual claims.</li><li>Defines the appropriate depth and page role.</li><li>Provides content-specific E-E-A-T directions.</li><li>Avoids unsupported claims and generic marketing language.</li><li>Receives an independent review from another AI system.</li><li>Records which review recommendations were accepted or rejected.</li></ul>
+      <p>This is an operating standard, not an AI prompt.</p>
     </section>
     <section id="step-2">
-      <h2>2. Research intent and find a gap</h2>
-      <p>Compare the main query and close variants. Record the page types that appear, the reader questions they answer and where they leave gaps. Look at relevant public discussions, requests or reviews for the language readers use. Check the existing site for pages serving the same intent before assigning a new URL.</p>
+      <h2>2. Scope</h2>
+      <p>Use this SOP for:</p>
+      <ul><li>Technical blog articles</li><li>B2B procurement guides</li><li>Pharmaceutical and API content</li><li>Manufacturing and supplier-selection content</li><li>Regulatory and compliance articles</li><li>Commercial-investigation content</li><li>Pillar and hub pages</li><li>Product-supporting educational content</li><li>Industry buying guides</li><li>High-consideration service content</li></ul>
+      <p>Modify the regulatory-source hierarchy when working outside pharma, but preserve the research, evidence, review, and verification principles.</p>
     </section>
     <section id="step-3">
-      <h2>3. Build a source and link map</h2>
-      <p>For each material claim, record the original source, relevant date or version, scope and limitations. Use applicable authorities for rules and official documentation for procedures. Confirm each proposed internal link opens the intended page and gives the reader a useful next step. Record missing pages as future work.</p>
+      <h2>3. Required inputs</h2>
+      <p>Do not begin outlining until the following inputs are available or explicitly marked as unknown.</p>
+      <h3>3.1 Business inputs</h3>
+      <p>Record:</p>
+      <ul><li>Client name</li><li>Client domain</li><li>Product or service</li><li>Client’s actual role in the supply chain</li><li>Target country or market</li><li>Desired conversion</li><li>Relevant product or service page</li><li>Known business differentiators</li><li>Claims the client can document</li><li>Claims the client cannot currently document</li></ul>
+      <p>Possible supply-chain roles include:</p>
+      <ul><li>Original manufacturer</li><li>Contract manufacturer</li><li>Authorized distributor</li><li>Trader</li><li>Exporter</li><li>Importer</li><li>Sourcing partner</li><li>Service provider</li><li>Marketplace</li><li>Consultant</li></ul>
+      <p>Never assume that a seller is the original manufacturer.</p>
+      <h3>3.2 Audience inputs</h3>
+      <p>Define the target reader by:</p>
+      <ul><li>Job title</li><li>Department</li><li>Industry</li><li>Company type</li><li>Target market</li><li>Buying stage</li><li>Product-development or procurement stage</li><li>Primary problem</li><li>Technical concerns</li><li>Regulatory concerns</li><li>Commercial concerns</li><li>Required evidence</li><li>Desired next action</li></ul>
+      <p>Also define excluded audiences.</p>
+      <p>For example:</p>
+      <p>Target reader: API procurement officer sourcing drug substance for an injectable manufacturing program.</p>
+      <p>Excluded readers: Clinicians, hospital buyers, patients, research-chemical buyers, and finished-dose distributors.</p>
+      <h3>3.3 Search inputs</h3>
+      <p>Record:</p>
+      <ul><li>Proposed topic</li><li>Proposed primary phrase</li><li>Supporting phrases</li><li>Search intent</li><li>Target geography</li><li>Existing ranking page, if any</li><li>Relevant Search Console data, if available</li><li>Relevant paid keyword data, if available</li><li>Potential cannibalization risks</li><li>Existing content cluster</li></ul>
+      <p>Do not claim proven search volume without data from an appropriate keyword or first-party analytics source.</p>
     </section>
     <section id="step-4">
-      <h2>4. Write instructions for each section</h2>
-      <p>Give each section a question to answer, an explanation of what belongs there and any source, internal link or proof it needs. For example, a section about delivery timelines can tell the writer to distinguish stock availability from dispatch time and use the current fulfillment policy as evidence. Put the main answer before supporting detail.</p>
+      <h2>4. Research workstreams</h2>
+      <p>Run the research through parallel workstreams where resources allow. Three or four independent research streams are preferred for complex or regulated topics.</p>
+      <h3>Workstream A — Search results and competitor architecture</h3>
+      <p>Research:</p>
+      <ul><li>The proposed primary query</li><li>Close keyword variants</li><li>Commercial-intent variations</li><li>Problem-based queries</li><li>Comparison queries</li><li>Supplier, manufacturer, cost, documentation, compliance, and qualification queries</li><li>Target-country variations</li></ul>
+      <p>Record:</p>
+      <ul><li>Pages that repeatedly rank</li><li>Page types</li><li>Search intent represented</li><li>Common headings</li><li>Common buyer questions</li><li>Common conversion devices</li><li>Content depth</li><li>Structured elements</li><li>Missing topics</li><li>Unsupported claims</li><li>Weaknesses</li><li>Opportunities for differentiation</li></ul>
+      <p>Competitor pages can reveal useful topics but should not automatically become factual sources.</p>
+      <p>Required output</p>
+      <p>Create a competitor matrix containing:</p>
+      <p>Competitor matrix fields: competitor, page type, useful topics, buyer-intent elements, weaknesses, and content gap.</p>
+      <p>Decision rule</p>
+      <p>The outline must not merely combine competitor headings. It should solve a clear gap competitors fail to address.</p>
+      <h3>Workstream B — Primary and authoritative sources</h3>
+      <p>Identify the highest-quality sources relevant to the subject.</p>
+      <p>For pharmaceutical or regulated content, prioritize:</p>
+      <ol><li>FDA or applicable national regulator</li><li>ICH</li><li>USP–NF or applicable pharmacopeia</li><li>DailyMed or official product labeling</li><li>EDQM, EMA, or another applicable regulatory authority</li><li>Government procurement and import records</li><li>Peer-reviewed research, where relevant</li><li>Official standards organizations</li><li>Client-controlled documents</li><li>Industry directories and marketplaces</li><li>Competitor pages</li><li>Public social and user-generated discussions</li></ol>
+      <p>The lower levels should not override higher-level primary sources.</p>
+      <p>Required output</p>
+      <p>Create a source map: Source map fields: proposed section, claim or decision supported, primary source, date or version, and limitation.</p>
+      <p>Source rules</p>
+      <ul><li>Link to the original authority.</li><li>Use the most current applicable version.</li><li>Identify draft guidance as draft.</li><li>Do not treat registration as approval.</li><li>Do not treat marketplace badges as regulatory evidence.</li><li>Do not treat a competitor’s specification as universally applicable.</li><li>Record the date when a changeable database was checked.</li><li>Note whether a source is publicly accessible, paywalled, archived, or superseded.</li></ul>
+      <h3>Workstream C — Internal-link and site-integrity audit</h3>
+      <p>Search the client’s site for pages related to:</p>
+      <ul><li>The product or service</li><li>Supporting technical concepts</li><li>Quality and regulatory documentation</li><li>Supplier qualification</li><li>Manufacturing</li><li>Packaging</li><li>Storage</li><li>Lead time</li><li>Pricing</li><li>Risk</li><li>Case studies</li><li>Contact or quotation forms</li><li>Relevant glossary or educational resources</li></ul>
+      <p>Aim for at least 10 contextually relevant internal-link candidates when the site genuinely supports them.</p>
+      <p>Do not insert unrelated links merely to reach a quota.</p>
+      <p>Verify every proposed internal link Check:</p>
+      <ul><li>The URL exists.</li><li>The page returns a successful response.</li><li>The page is relevant.</li><li>The title matches the suggested use.</li><li>The page is not redirected unexpectedly.</li><li>The page is indexable.</li><li>Its canonical URL is correct.</li><li>It does not contain obvious factual or identity contradictions.</li><li>It is appropriate to send the target buyer to that page.</li></ul>
+      <p>Required output</p>
+      <p>Create an internal-link matrix:</p>
+      <p>Internal-link matrix fields: existing page, verified URL, suggested anchor, outline placement, page status, and correction needed.</p>
+      <p>If fewer than 10 relevant pages exist</p>
+      <p>Report:</p>
+      <ul><li>Number of verified relevant pages</li><li>Missing cluster topics</li><li>Which links can be added immediately</li><li>Which supporting pages would need to be created later</li></ul>
+      <p>Do not invent URLs or silently assume planned pages are live.</p>
+      <h3>Workstream D — Buyer-language, UGC, and market behavior research</h3>
+      <p>Research where the target audience actually expresses needs.</p>
+      <p>Possible sources include:</p>
+      <ul><li>Public RFQs</li><li>Industry marketplaces</li><li>Professional forums</li><li>Procurement portals</li><li>Tender documents</li><li>Product reviews</li><li>Conference agendas</li><li>Job descriptions</li><li>Supplier questionnaires</li><li>Regulatory databases</li><li>Search-result language</li></ul>
+      <p>Record:</p>
+      <ul><li>Questions buyers ask</li><li>Terms buyers use</li><li>Documents buyers request</li><li>Quantities buyers mention</li><li>Risks buyers discuss</li><li>Supplier-selection criteria</li><li>Objections</li><li>Commercial concerns</li><li>Differences between public discussion and actual buying behavior</li></ul>
+      <p>Interpretation rule</p>
+      <p>Absence of public social discussion does not prove absence of demand.</p>
+      <p>Some high-value procurement activity occurs through:</p>
+      <ul><li>Private RFQs</li><li>Supplier databases</li><li>Trade events</li><li>Direct outreach</li><li>Regulatory submissions</li><li>Approved-supplier systems</li><li>Confidential sourcing relationships</li></ul>
+      <p>For niche B2B topics, public RFQs and supplier-qualification language may be stronger intent evidence than social engagement.</p>
+      <p>Required output Create a buyer-language summary:</p>
+      <p>Buyer-language fields: buyer need, wording observed, source type, evidence strength, and outline implication.</p>
     </section>
     <section id="step-5">
-      <h2>5. Review and approve the brief</h2>
-      <p>Have a second reviewer check intent, overlap, source strength, unsupported claims and the proposed next action. If you use AI for a second pass, verify its suggestions against the brief and original evidence. Record the changes you accepted and why. Hand off the outline with open questions, source links and any issues that need resolving before publication.</p>
+      <h2>5. Evidence classification</h2>
+      <p>Classify research findings before using them.</p>
+      <h3>Level 1: Confirmed primary evidence</h3>
+      <p>Examples:</p>
+      <ul><li>Official regulation</li><li>Current regulator guidance</li><li>Official standard</li><li>Official product label</li><li>Verified client-controlled document</li><li>First-party analytics</li></ul>
+      <p>Can support factual claims directly.</p>
+      <h3>Level 2: Strong commercial evidence</h3>
+      <p>Examples:</p>
+      <ul><li>Public RFQ</li><li>Tender</li><li>Procurement record</li><li>Regulatory database listing</li><li>Verified transaction record</li><li>Qualified supplier database</li></ul>
+      <p>Can support evidence of commercial activity, but not necessarily search volume or universal requirements.</p>
+      <h3>Level 3: Qualitative intent evidence</h3>
+      <p>Examples:</p>
+      <ul><li>Repeated competitor headings</li><li>LinkedIn discussions</li><li>Forum questions</li><li>YouTube results</li><li>Search-result patterns</li></ul>
+      <p>Can inform structure and buyer language but should not establish regulatory facts.</p>
+      <h3>Level 4: Unverified promotional evidence</h3>
+      <p>Examples:</p>
+      <ul><li>Supplier claims</li><li>Marketplace badges</li><li>Unverified certificates</li><li>Market-size pages without transparent methodology</li><li>Generic AI-generated content</li></ul>
+      <p>Use only as a research lead. Do not repeat it as fact without verification.</p>
+    </section>
+    <section id="step-6">
+      <h2>6. Determine the page role before outlining</h2>
+      <p>Every outline must be assigned one primary role.</p>
+      <h3>6.1 Standalone guide</h3>
+      <p>Use when:</p>
+      <ul><li>The supporting cluster does not exist.</li><li>The topic requires comprehensive coverage.</li><li>The page can serve the complete intent without excessive overlap.</li></ul>
+      <p>Typical length: 3,500–6,000 words, depending on complexity.</p>
+      <h3>6.2 Hub or pillar page</h3>
+      <p>Use when:</p>
+      <ul><li>Detailed supporting articles already exist.</li><li>The topic connects multiple related decisions.</li><li>The page should summarize and route readers deeper.</li></ul>
+      <p>Typical length: 2,500–3,500 words.</p>
+      <p>A hub should:</p>
+      <ul><li>Answer the main question.</li><li>Provide practical decision tools.</li><li>Summarize subtopics.</li><li>Link to detailed supporting articles.</li><li>Receive reciprocal links from those articles.</li></ul>
+      <p>A hub should not reproduce every cluster article in full.</p>
+      <h3>6.3 Supporting cluster article</h3>
+      <p>Use when:</p>
+      <ul><li>The topic addresses one narrow decision or question.</li><li>A broader hub already exists or is planned.</li><li>The search intent is specific.</li></ul>
+      <p>Typical length: 1,500–3,000 words.</p>
+      <h3>6.4 Transactional product or service page</h3>
+      <p>Use when:</p>
+      <ul><li>The primary intent is supplier evaluation, quotation, purchase, or contact.</li><li>The client has product-specific evidence and a conversion pathway.</li></ul>
+      <p>The informational article should not cannibalize the product page’s primary transactional query.</p>
+    </section>
+    <section id="step-7">
+      <h2>7. Search-intent and cannibalization map</h2>
+      <p>Before finalizing headings, assign query ownership.</p>
+      <p>Record the following fields.</p>
+      <p>Query ownership fields: page, primary intent, primary query family, supporting queries, and queries the page should leave to other pages.</p>
+      <p>Confirm that:</p>
+      <ul><li>Product pages own transactional supplier/manufacturer terms.</li><li>Hub pages own broad evaluation and decision terms.</li><li>Cluster pages own narrower questions.</li><li>Articles do not repeat identical title and H1 patterns.</li><li>Internal anchors reinforce the intended page hierarchy.</li><li>Existing pages are not unintentionally displaced.</li></ul>
+    </section>
+    <section id="step-8">
+      <h2>8. Outline construction standard</h2>
+      <p>Every completed outline should contain the following components.</p>
+      <h3>8.1 SEO brief</h3>
+      <p>Include:</p>
+      <ul><li>Recommended H1</li><li>SEO title</li><li>Suggested URL</li><li>Meta description</li><li>Recommended word count</li><li>Search intent</li><li>Primary topic</li><li>Supporting phrases</li><li>Target market</li><li>Page role</li></ul>
+      <p>Metadata rules</p>
+      <ul><li>Align the SEO title and H1.</li><li>Keep the primary intent visible in both.</li><li>Keep the meta description concise and useful.</li><li>Do not stuff keyword variants.</li><li>Do not promise an outcome the article cannot deliver.</li><li>Keep the URL short and descriptive.</li></ul>
+      <h3>8.2 Target and excluded audience</h3>
+      <p>List:</p>
+      <ul><li>Who should read the page</li><li>Who should not</li><li>Buying stage</li><li>Decision being made</li><li>Desired conversion</li></ul>
+      <h3>8.3 Introduction directions</h3>
+      <p>Specify:</p>
+      <ul><li>Opening problem</li><li>Scope</li><li>Immediate answer</li><li>Intended reader</li><li>Excluded tangents</li><li>Required internal link</li><li>Maximum suggested length</li></ul>
+      <h3>8.4 Heading architecture</h3>
+      <p>Each major section should specify:</p>
+      <ul><li>H2</li><li>Necessary H3s</li><li>Purpose of the section</li><li>Questions it must answer</li><li>Evidence required</li><li>Relevant internal links</li><li>Relevant authority links</li><li>Claims to avoid</li><li>E-E-A-T execution directions</li><li>Recommended structured element, if useful</li></ul>
+      <p>Useful structured elements include:</p>
+      <ul><li>Requirements table</li><li>Decision matrix</li><li>Buyer checklist</li><li>Process workflow</li><li>Evidence hierarchy</li><li>Red-flag box</li><li>RFQ template</li><li>Change-impact table</li><li>Comparison table</li></ul>
+      <p>Do not add a table simply for visual variety. It should materially improve decision-making.</p>
+      <h3>8.5 Conversion section</h3>
+      <p>The CTA should match the audience and page purpose.</p>
+      <p>For technical procurement content, prefer:</p>
+      <ul><li>Request qualification information</li><li>Request a documentation package</li><li>Discuss a specification</li><li>Request representative CoAs</li><li>Discuss DMF or regulatory support</li><li>Submit an RFQ</li><li>Request a sample for evaluation</li></ul>
+      <p>Avoid generic or poorly qualified CTAs such as:</p>
+      <ul><li>Buy now</li><li>Learn more</li><li>Best price</li><li>Cheapest supplier</li><li>Get started</li></ul>
+      <p>The form should request enough information to qualify the inquiry.</p>
+    </section>
+    <section id="step-9">
+      <h2>9. Content-specific E-E-A-T standard</h2>
+      <p>Do not recommend an author-profile section by default.</p>
+      <p>Build trust through the content itself.</p>
+      <h3>9.1 Evidence accuracy</h3>
+      <p>Require:</p>
+      <ul><li>Primary citations beside material claims</li><li>Source version or date where relevant</li><li>Clear distinction between requirements and recommendations</li><li>Clear distinction between general guidance and product-specific criteria</li><li>Clear distinction between public evidence and confidential evidence</li><li>Transparent limitations</li></ul>
+      <h3>9.2 First-party evidence</h3>
+      <p>Use where genuinely available:</p>
+      <ul><li>Redacted CoA</li><li>Specification index</li><li>Packaging configuration</li><li>Stability-summary structure</li><li>Quality-document index</li><li>Regulatory-support process</li><li>Site-role map</li><li>Sample-evaluation workflow</li><li>RFQ requirements</li><li>Change-notification process</li></ul>
+      <p>Never fabricate first-party evidence.</p>
+      <p>Clearly label:</p>
+      <ul><li>Sample documents</li><li>Historical documents</li><li>Redacted documents</li><li>Illustrative templates</li><li>Current commercial documents</li></ul>
+      <h3>9.3 Claim discipline</h3>
+      <p>Prohibit unsupported statements such as:</p>
+      <ul><li>FDA-approved API</li><li>FDA-certified manufacturer</li><li>DMF approved</li><li>Zero impurities</li><li>Nitrosamine-free</li><li>Globally compliant</li><li>Guaranteed approval</li><li>Guaranteed uninterrupted supply</li><li>Best manufacturer</li><li>Most trusted supplier</li><li>Highest quality</li><li>Universal storage conditions</li><li>Universal purity requirements</li></ul>
+      <p>Replace promotional claims with verifiable facts.</p>
+      <h3>9.4 Responsibility boundaries</h3>
+      <p>Explain:</p>
+      <ul><li>What the supplier proves</li><li>What the buyer must verify</li><li>What the regulator determines</li><li>What a CoA can prove</li><li>What a DMF can prove</li><li>What an audit can prove</li><li>What a sample can prove</li><li>What remains product- or application-specific</li></ul>
+      <h3>9.5 Content freshness</h3>
+      <p>Add a review process for:</p>
+      <ul><li>Regulatory links</li><li>DMF status</li><li>Registration status</li><li>Inspection information</li><li>Import alerts</li><li>Standards versions</li><li>Product specifications</li><li>Client claims</li><li>Contact information</li></ul>
+      <p>Date-stamp changeable checks.</p>
+    </section>
+    <section id="step-10">
+      <h2>10. Site-integrity escalation standard</h2>
+      <p>During outline research, record site problems that may undermine the content.</p>
+      <p>Examples:</p>
+      <ul><li>Incorrect company name</li><li>Conflicting legal entities</li><li>Copied competitor name</li><li>Outdated standard version</li><li>Unsupported regulatory claim</li><li>Broken document</li><li>Conflicting addresses</li><li>Conflicting storage conditions</li><li>Misleading CoA</li><li>Unclear manufacturer identity</li><li>Incorrect contact information</li><li>Broken conversion path</li></ul>
+      <p>These issues should not be buried inside writer directions.</p>
+      <p>Create a separate prepublication issue list:</p>
+      <p>Issue log fields: issue, URL, risk for the reader, required correction, owner, and whether it blocks publication.</p>
+      <p>Treat material identity, regulatory, specification, and documentation contradictions as potential launch blockers.</p>
+    </section>
+    <section id="step-11">
+      <h2>11. First internal review</h2>
+      <p>Before external AI review, evaluate the outline internally.</p>
+      <p>Score each category from 1 to 5:</p>
+      <p>Use a minimum score of 4 out of 5 for audience precision, intent alignment, commercial usefulness, source quality, internal links, scope, query overlap, page-level evidence, conversion alignment and site integrity. Require 5 out of 5 for claim discipline and, on regulated topics, regulatory accuracy.</p>
+      <p>The outline should not proceed when:</p>
+      <ul><li>A critical factual claim lacks a primary source.</li><li>The target reader is unclear.</li><li>The page role is unresolved.</li><li>Material internal links are invented or unverified.</li><li>The outline duplicates an existing page.</li><li>The client’s role is misrepresented.</li><li>A critical compliance issue remains hidden.</li></ul>
+    </section>
+    <section id="step-12">
+      <h2>12. Independent external-AI review</h2>
+      <p>Have the completed outline reviewed by at least one separate AI system, such as:</p>
+      <ul><li>A capable model that did not produce the primary outline</li></ul>
+      <p>For especially important or regulated content, use two independent reviewers when practical.</p>
+      <h3>12.1 Reviewer packet</h3>
+      <p>Provide the reviewer with enough context to avoid false criticisms caused by missing information.</p>
+      <p>The review packet should include:</p>
+      <ul><li>Completed outline</li><li>Target audience</li><li>Excluded audiences</li><li>Page role</li><li>Recommended word count</li><li>Search-intent summary</li><li>Competitor summary</li><li>Buyer-language or UGC findings</li><li>Primary source map</li><li>Verified internal-link list</li><li>Existing content-cluster map</li><li>Known client claims</li><li>Known site-integrity issues</li><li>Constraints, including the exclusion of author-profile recommendations</li></ul>
+      <p>Do not provide only the outline if the reviewer is expected to judge whether research or link verification occurred.</p>
+      <h3>12.2 Review dimensions</h3>
+      <p>Require the external reviewer to assess:</p>
+      <ol><li>Audience and intent match</li><li>Heading relevance</li><li>Missing buyer questions</li><li>Technical accuracy</li><li>Regulatory accuracy</li><li>Source authority</li><li>Unsupported claims</li><li>Scope and likely word count</li><li>Redundancy</li><li>Hub-versus-standalone discipline</li><li>Internal-link quality</li><li>Cannibalization risk</li><li>Metadata alignment</li><li>Conversion relevance</li><li>E-E-A-T execution</li><li>Site-integrity risks</li><li>Fluff or generic sections</li><li>Questions that require human or client confirmation</li></ol>
+      <h3>12.3 Review-quality rules</h3>
+      <p>The reviewer should:</p>
+      <ul><li>Identify evidence for each material criticism.</li><li>Distinguish errors from preferences.</li><li>State assumptions.</li><li>Avoid claiming research was skipped when the evidence packet shows it was completed.</li><li>Avoid treating speculative ranking theories as confirmed facts.</li><li>Avoid recommending additions that contradict the target audience.</li><li>Avoid generic author-profile recommendations.</li><li>Flag uncertainty instead of inventing facts.</li></ul>
+    </section>
+    <section id="step-13">
+      <h2>13. Review-disposition process</h2>
+      <p>Do not automatically implement every external-AI recommendation.</p>
+      <p>Record the following fields.</p>
+      <p>Review log fields: reviewer comment, decision (accept, modify, or reject), evidence, and action taken.</p>
+      <p>Accept a recommendation when it:</p>
+      <ul><li>Corrects a factual error.</li><li>Improves audience alignment.</li><li>Removes real duplication.</li><li>Resolves scope creep.</li><li>Identifies a missing buyer decision.</li><li>Identifies a broken or misleading link.</li><li>Improves source quality.</li><li>Prevents an unsupported claim.</li><li>Identifies a real site-integrity problem.</li></ul>
+      <p>Modify a recommendation when it:</p>
+      <ul><li>Is directionally correct but too broad.</li><li>Would add unnecessary length.</li><li>Applies only to a supporting article.</li><li>Needs qualification.</li><li>Conflicts with the existing content architecture.</li></ul>
+      <p>Reject a recommendation when it:</p>
+      <ul><li>Is based on missing context already documented in the reviewer packet.</li><li>Requires invented information.</li><li>Adds generic filler.</li><li>Duplicates an existing section.</li><li>Introduces clinical or consumer intent into a B2B page.</li><li>Relies on unverified SEO claims.</li><li>Recommends irrelevant internal links.</li><li>Treats competitor content as authoritative.</li><li>Encourages unsupported marketing claims.</li></ul>
+      <p>Document the reason for rejection.</p>
+    </section>
+    <section id="step-14">
+      <h2>14. Second review trigger</h2>
+      <p>A second external review is required when the first review causes material changes to:</p>
+      <ul><li>Page purpose</li><li>Target audience</li><li>H1</li><li>More than 25% of the heading structure</li><li>Regulatory interpretation</li><li>Primary source set</li><li>Internal-link architecture</li><li>Word-count target</li><li>Conversion strategy</li></ul>
+      <p>A second review is not necessary for:</p>
+      <ul><li>Minor wording changes</li><li>Metadata trimming</li><li>Anchor-text improvements</li><li>Formatting changes</li><li>Removing a redundant FAQ</li></ul>
+    </section>
+    <section id="step-15">
+      <h2>15. Final outline quality check</h2>
+      <p>Before approval, confirm the following.</p>
+      <p>Research</p>
+      <ul><li>Competitor analysis is complete.</li><li>Primary sources are mapped.</li><li>Buyer-language research is documented.</li><li>Public RFQ or commercial evidence is included where available.</li><li>Search-volume claims are properly qualified.</li></ul>
+      <p>Audience</p>
+      <ul><li>The target reader is explicit.</li><li>Excluded audiences are explicit.</li><li>Every H2 serves the target reader.</li><li>Clinical, consumer, or unrelated intent is excluded.</li></ul>
+      <p>Architecture</p>
+      <ul><li>The page role is defined.</li><li>The word count matches the role.</li><li>Headings do not duplicate cluster articles unnecessarily.</li><li>Hub-and-spoke relationships are clear.</li><li>Query ownership is documented.</li><li>Cannibalization risk is addressed.</li></ul>
+      <p>Internal links</p>
+      <ul><li>Links are live.</li><li>Links are relevant.</li><li>Anchors are contextual.</li><li>Reciprocal links are planned.</li><li>No URL was invented.</li><li>No irrelevant link was added to satisfy a quota.</li></ul>
+      <p>Sources</p>
+      <ul><li>Regulatory claims use primary sources.</li><li>Source versions are current.</li><li>Time-sensitive checks are dated.</li><li>Competitor claims are not presented as facts.</li><li>Marketplace badges are not treated as regulatory proof.</li></ul>
+      <p>E-E-A-T</p>
+      <ul><li>First-party evidence is genuine and labeled.</li><li>Limitations are stated.</li><li>Responsibility boundaries are clear.</li><li>Unsupported superlatives are removed.</li><li>No author-profile recommendation has been added by default.</li><li>Client-specific claims require supporting evidence.</li></ul>
+      <p>Conversion</p>
+      <ul><li>CTA matches the buying stage.</li><li>RFQ fields qualify the buyer.</li><li>The article connects naturally to the product or service page.</li><li>The article does not make guarantees.</li></ul>
+      <p>Review</p>
+      <ul><li>Independent AI review is complete.</li><li>Review comments have documented dispositions.</li><li>Material changes received a second review where required.</li><li>Outstanding human or client confirmations are listed.</li></ul>
+    </section>
+    <section id="step-16">
+      <h2>16. Definition of done</h2>
+      <p>An outline is complete only when it includes:</p>
+      <ol><li>SEO brief</li><li>Target and excluded audience</li><li>Search-intent statement</li><li>Page-role decision</li><li>Recommended word count</li><li>Competitor-gap summary</li><li>Buyer-language summary</li><li>Primary-source map</li><li>Verified internal-link plan</li><li>Cannibalization map</li><li>H2/H3 structure</li><li>Section-level writer directions</li><li>Section-level authority links</li><li>Section-level internal links</li><li>Content-specific E-E-A-T directions</li><li>Unsupported-claim warnings</li><li>Conversion and CTA requirements</li><li>Site-integrity issues</li><li>Independent AI review</li><li>Review-disposition record</li><li>Final approval status</li></ol>
+    </section>
+    <section id="step-17">
+      <h2>17. Standard final deliverable structure</h2>
+      <p>Deliver every approved outline in this order:</p>
+      <ol><li>Strategic recommendation</li><li>Page role</li><li>SEO brief</li><li>Target audience</li><li>Excluded audience</li><li>Search and competitor findings</li><li>Full content outline</li><li>Internal-link map</li><li>Authority-source map</li><li>E-E-A-T directions</li><li>Claims to avoid</li><li>Conversion requirements</li><li>Site corrections or launch blockers</li><li>External-AI review summary</li><li>Review-disposition table</li><li>Final publication recommendation</li></ol>
+    </section>
+    <section id="step-18">
+      <h2>18. Core operating principle</h2>
+      <p>Build the outline around a precisely defined reader and the decision they need to make.</p>
+      <ul><li>The right questions</li><li>The right evidence</li><li>The right internal resources</li><li>The right authoritative sources</li><li>Clear responsibility boundaries</li><li>A commercially relevant next step</li></ul>
+      <p>For technical B2B content, practical accuracy and buyer usefulness take priority over generic comprehensiveness.</p>
     </section>
   </article>
 
