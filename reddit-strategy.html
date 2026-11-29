@@ -111,8 +111,16 @@
   .social-links { display: flex; gap: .5rem; }
   .social-link { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; font-size: .85rem; transition: all var(--transition); }
   .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
-  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); }
-  .fade-in.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in.visible { animation: guide-reveal .55s ease-out; }
+    @keyframes guide-reveal { from { transform: translateY(.55rem); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #bg-canvas { display: none; }
+    .guide-card { transition: none; }
+    .guide-card:hover { transform: none; }
+  }
   @media(max-width:600px) {
     .nav-links, .nav-right .btn-talk { display: none; }
     .menu-btn { display: block; }
@@ -121,6 +129,8 @@
     footer { flex-direction: column; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; }
   }
+  #community-promotion { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  #community-promotion h3 { margin-top: 1.5rem; }
 </style>
 <link rel="stylesheet" href="site-navigation.css">
 </head>
@@ -163,13 +173,13 @@
   <div class="fade-in">
     <div class="guide-cat-tag">📱 Social Media Strategy</div>
     <h1 class="guide-main-title">Reddit Growth Strategy:<br><em>Brand Visibility &amp; Citation Building</em></h1>
-    <p class="guide-subtitle">A step-by-step playbook for building genuine Reddit presence — from account warm-up to brand citations — without getting flagged, shadow-banned, or ignored.</p>
+    <p class="guide-subtitle">A Reddit playbook for account setup, finding threads and tracking results, plus a five-step guide to participating in online communities.</p>
     <div class="guide-meta">
       <div class="meta-item">✍️ <strong>Mustansar Mahmood</strong></div>
       <div class="meta-divider"></div>
-      <div class="meta-item">⏱ <strong>12 min read</strong></div>
+      <div class="meta-item">⏱ <strong>15 min read</strong></div>
       <div class="meta-divider"></div>
-      <div class="meta-item">📋 <strong>6 sections</strong></div>
+      <div class="meta-item">📋 <strong>7 sections</strong></div>
       <div class="meta-divider"></div>
       <div class="meta-item">🔒 <strong>Strategy guide</strong></div>
     </div>
@@ -184,6 +194,7 @@
       <li><span class="toc-num">04</span><a href="#s4">Result Measurement</a></li>
       <li><span class="toc-num">05</span><a href="#s5">Tools &amp; Resources</a></li>
       <li><span class="toc-num">06</span><a href="#s6">Phased Rollout Timeline</a></li>
+      <li><span class="toc-num">07</span><a href="#community-promotion">Promoting a Brand in Online Communities</a></li>
     </ol>
   </div>
 
@@ -381,6 +392,47 @@
       </div>
     </div>
   </div>
+
+  <section class="guide-section fade-in" id="community-promotion">
+    <span class="section-num">Section 07</span>
+    <h2 class="section-heading">Promoting a Brand in Online Communities</h2>
+    <div class="section-body">
+      <p>Use this five-step workflow for Reddit and other online communities. Follow each community’s rules, disclose relevant affiliations and share genuine customer experiences.</p>
+
+    <section>
+      <h3>1. Set up a profile and document the rules</h3>
+      <p>Use a recognizable name and a short bio that explains your role. Add relevant links where the platform allows them. Decide who will post, reply and handle moderator requests. If you have a channel you manage, give it a clear purpose, such as answering product questions or publishing tutorials.</p>
+      <p>Make a short record for each community covering permitted post formats, promotional links, affiliation disclosures, AI-generated content and how to contact moderators. Check current rules before scheduling a post.</p>
+    </section>
+    <section>
+      <h3>2. Spend time learning how the community works</h3>
+      <p>Read the questions and the responses people found helpful. Keep a record of recurring needs, terms the community uses and questions you can answer from experience. Pay attention to whether readers want a quick explanation, an example or a thorough walkthrough.</p>
+      <p>Start with useful answers where you have something to contribute. Set your pace around the questions and your ability to follow up. Avoid treating account age, votes or a fixed activity quota as proof of credibility.</p>
+    </section>
+    <section>
+      <h3>3. Build a posting plan for spaces you manage</h3>
+      <p>Choose a few topics from the questions you collected. For each one, write down the audience, format, date, goal and person responsible for replies. Begin with a pace you can sustain. A tutorial, a checklist and a product update can each serve a different audience need.</p>
+      <p>Example week: publish a troubleshooting checklist in your own space early in the week. Later, answer one question that came up in the replies. If the same issue appears repeatedly, use it to plan a more thorough guide. Write each contribution for the people reading it and confirm any platform requirements on AI-assisted content.</p>
+    </section>
+    <section>
+      <h3>4. Participate in other communities where appropriate</h3>
+      <p>Before posting, check the rules again. Write an answer the reader can use directly. Include your resource only when it adds relevant detail and the rules allow it. Make your affiliation explicit when the answer refers to your own product or work.</p>
+      <p>Some communities allow occasional promotion and set their own limits. Record the rule for the specific community. A calendar entry can capture the question, the answer you plan to contribute, whether linking is permitted and when you intend to return to the thread.</p>
+    </section>
+    <section>
+      <h3>5. Follow up and adjust the plan</h3>
+      <p>Reply to substantive questions and correct mistakes in the original post. Track which contributions prompted useful replies, revealed a repeated customer question or led readers to a relevant resource. Use that information to decide what to write next.</p>
+      <p>If moderators remove a post or readers flag a problem, pause similar posts and review the feedback. Correct inaccurate information, disclose the relationship if you missed it, and ask for clarification through the channel the community provides if the rule is unclear.</p>
+    </section>
+<aside aria-label="Community policy references">
+      <h3>Community policy references</h3>
+      <ul>
+        <li><a href="https://support.reddithelp.com/hc/en-us/articles/28012014962580-How-do-I-keep-spam-out-of-my-community">Community moderation and spam guidance</a></li>
+        <li><a href="https://help.quora.com/hc/en-us/articles/9456583756180-Question-and-Answer-Policies">Question and answer policies</a></li>
+      </ul>
+    </aside>
+    </div>
+  </section>
 
   <a href="index.html" class="back-link">← Back to Home</a>
 

@@ -84,7 +84,7 @@
   }
   .guide-card:hover .guide-thumb { filter: brightness(.97); }
   .thumb-icon { font-size: 2.8rem; margin-bottom: .35rem; }
-  .thumb-sub { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(26,22,18,.4); }
+  .thumb-sub { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1a1612; }
   [data-theme="dark"] .thumb-sub { color: rgba(244,235,221,.3); }
 
   /* CARD BODY */
@@ -114,8 +114,16 @@
   .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
   .social-link svg { display: block; flex-shrink: 0; }
 
-  .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
-  .fade-in.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in.visible { animation: guide-reveal .55s ease-out; }
+    @keyframes guide-reveal { from { transform: translateY(.55rem); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #bg-canvas { display: none; }
+    .guide-card { transition: none; }
+    .guide-card:hover { transform: none; }
+  }
 
   @media(max-width:900px) { .guides-grid { grid-template-columns: 1fr 1fr; } }
   @media(max-width:600px) {
@@ -149,6 +157,7 @@
   .cursor-hover #cursor-ring { width: 54px; height: 54px; opacity: 0.25; }
   @media(max-width:600px) { body { cursor: auto; } #cursor, #cursor-ring { display: none; } }
   #writer-guides { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+  .guide-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 </style>
 <link rel="stylesheet" href="site-navigation.css">
 </head>
@@ -188,7 +197,7 @@
   <h1 class="page-title">Things I've figured out<br>and <em>written down.</em></h1>
   <p class="page-sub">Practical guides on SEO, content strategy, social media, and team management. Free, no email required.</p>
   <div class="guides-meta">
-    <span class="guides-count">6 guides published</span>
+    <span class="guides-count">10 guides published</span>
   </div>
 </div>
 
@@ -200,14 +209,14 @@
     <a href="reddit-strategy.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#f7dede 0%,#f0b8b8 100%)">
         <div class="thumb-icon">📱</div>
-        <div class="thumb-sub">Social Media · 12 min read</div>
+        <div class="thumb-sub">Social Media</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Social Media Strategy</span>
         <h3 class="guide-title">Reddit Growth Strategy: Brand Visibility &amp; Citation Building</h3>
-        <p class="guide-desc">A step-by-step playbook for building genuine Reddit presence — from account warm-up to brand citations — without getting flagged or shadow-banned.</p>
+        <p class="guide-desc">A Reddit playbook for account setup, finding threads and tracking results, plus a five-step guide to participating in online communities.</p>
         <div class="guide-foot">
-          <span class="read-time">⏱ 12 min read · 6 sections</span>
+          <span class="read-time">⏱ 15 min read · 7 sections</span>
           <span class="read-link">Read →</span>
         </div>
       </div>
@@ -217,12 +226,12 @@
     <a href="rank-higher-google.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#e8f5e8 0%,#b8e0be 100%)">
         <div class="thumb-icon">📈</div>
-        <div class="thumb-sub">SEO · 8 min read</div>
+        <div class="thumb-sub">SEO</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">SEO &amp; Content Writing</span>
-        <h3 class="guide-title">How to Write Articles That Rank Higher in Google and Get Featured in AI Overviews</h3>
-        <p class="guide-desc">8 proven steps to create E-E-A-T content that wins in both traditional search and AI-generated overviews — from intent alignment and direct answers to internal linking and scannability.</p>
+        <h3 class="guide-title">Eight Ways to Structure Articles for Search and AI Overviews</h3>
+        <p class="guide-desc">Align the outline with reader intent, give direct answers, support claims with evidence and make the article easy to scan.</p>
         <div class="guide-foot">
           <span class="read-time">⏱ 8 min read · 8 steps</span>
           <span class="read-link">Read →</span>
@@ -234,7 +243,7 @@
     <a href="commercial-page-writing.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#e8eaf5 0%,#c0c8e8 100%)">
         <div class="thumb-icon">💼</div>
-        <div class="thumb-sub">Copywriting · 10 min read</div>
+        <div class="thumb-sub">Copywriting</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Copywriting</span>
@@ -251,7 +260,7 @@
     <a href="infographic-prompt.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#ede8f5 0%,#c9baee 100%)">
         <div class="thumb-icon">🖼️</div>
-        <div class="thumb-sub">AI Tools · 5 min read</div>
+        <div class="thumb-sub">AI Tools</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">AI Tools &amp; Prompting</span>
@@ -268,7 +277,7 @@
     <a href="cta-guide.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#fdecea 0%,#f5b8bc 100%)">
         <div class="thumb-icon">🎯</div>
-        <div class="thumb-sub">CRO · 25 min read</div>
+        <div class="thumb-sub">CRO</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Copywriting &amp; CRO</span>
@@ -285,14 +294,14 @@
     <a href="internal-linking-guide.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#e8f0fe 0%,#b8ccf7 100%)">
         <div class="thumb-icon">🔗</div>
-        <div class="thumb-sub">SEO · 6 min read</div>
+        <div class="thumb-sub">SEO</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">SEO &amp; Content Strategy</span>
         <h3 class="guide-title">The AI-Powered Internal Linking Prompt</h3>
         <p class="guide-desc">A copy-paste prompt that finds 20+ internal linking opportunities for any article — inbound and outbound — using Grok, Gemini, or Claude with deep research in 4 steps.</p>
         <div class="guide-foot">
-          <span class="read-time">⏱ 6 min read · 4 steps</span>
+          <span class="read-time">⏱ 3 min read · 4 steps</span>
           <span class="read-link">Read →</span>
         </div>
       </div>
@@ -301,7 +310,7 @@
     <a id="writer-guides" href="writer-guide-article-editing.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#f7e3db 0%,#e9bbab 100%)">
         <div class="thumb-icon">✍️</div>
-        <div class="thumb-sub">Editorial Workflow · 3 steps</div>
+        <div class="thumb-sub">Editorial Workflow</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Editorial Workflow</span>
@@ -317,7 +326,7 @@
     <a href="writer-guide-cold-email.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#e8f0fe 0%,#b8ccf7 100%)">
         <div class="thumb-icon">✉️</div>
-        <div class="thumb-sub">Email Writing · 4 steps</div>
+        <div class="thumb-sub">Email Writing</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Email Writing</span>
@@ -333,7 +342,7 @@
     <a href="writer-guide-content-outlines.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#e8f5e8 0%,#b8e0be 100%)">
         <div class="thumb-icon">📋</div>
-        <div class="thumb-sub">Content Strategy · 18 sections</div>
+        <div class="thumb-sub">Content Strategy</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Content Strategy</span>
@@ -346,26 +355,11 @@
       </div>
     </a>
 
-    <a href="writer-guide-community-promotion.html" class="guide-card fade-in">
-      <div class="guide-thumb" style="background:linear-gradient(135deg,#f7dede 0%,#f0b8b8 100%)">
-        <div class="thumb-icon">💬</div>
-        <div class="thumb-sub">Community Strategy · 5 steps</div>
-      </div>
-      <div class="guide-body">
-        <span class="guide-cat">Community Strategy</span>
-        <h3 class="guide-title">How to Promote a Brand in Online Communities</h3>
-        <p class="guide-desc">Find questions you can answer, contribute useful advice and disclose relevant affiliations.</p>
-        <div class="guide-foot">
-          <span class="read-time">5 steps</span>
-          <span class="read-link">Read →</span>
-        </div>
-      </div>
-    </a>
 
     <a href="writer-guide-two-hour-copy.html" class="guide-card fade-in">
       <div class="guide-thumb" style="background:linear-gradient(135deg,#ede8f5 0%,#c9baee 100%)">
         <div class="thumb-icon">⏱️</div>
-        <div class="thumb-sub">Copywriting · 9 steps</div>
+        <div class="thumb-sub">Copywriting</div>
       </div>
       <div class="guide-body">
         <span class="guide-cat">Copywriting</span>
@@ -407,6 +401,7 @@
 
 /* BG CANVAS */
 (function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
   let W,H;
   function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}

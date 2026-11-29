@@ -10,6 +10,11 @@
       "source": "/content-management.html",
       "destination": "/guides.html#writer-guides",
       "permanent": true
+    },
+    {
+      "source": "/writer-guide-community-promotion.html",
+      "destination": "/reddit-strategy.html#community-promotion",
+      "permanent": true
     }
   ]
 }
