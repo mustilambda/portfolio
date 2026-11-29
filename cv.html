@@ -381,7 +381,7 @@
 
   .mag { display: inline-block; }
 </style>
-<link rel="stylesheet" href="site-navigation.css">
+<link rel="stylesheet" href="/site-navigation.css?v=2">
 </head>
 <body>
 
@@ -390,31 +390,20 @@
 <canvas id="bg-canvas"></canvas>
 
 <!-- NAV -->
-<nav>
-  <div id="scroll-progress"></div>
-  <a href="index.html" class="nav-logo">Mustansar Mahmood</a>
-  <ul class="nav-links">
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li class="nav-dropdown"><a href="portfolio.html">Portfolio <span class="nav-chevron">▼</span></a><ul class="nav-submenu"><li><a href="portfolio.html">Samples</a></li><li><a href="tools.html">Tools</a></li></ul></li>
-    <li><a href="guides.html">Guides</a></li>
-    <li><a href="growth-expert.html">Growth Expert</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
-    <span class="mag"><a href="contact.html" class="btn-talk">Let's Talk</a></span>
+<div data-site-header></div>
+<script src="/site-header.js"></script>
+<noscript>
+  <div class="site-header-fallback" role="navigation" aria-label="Main navigation">
+    <a href="/">Mustansar Mahmood</a>
+    <a href="/about.html">About</a>
+    <a href="/services.html">Services</a>
+    <a href="/portfolio.html">Samples</a>
+    <a href="/tools.html">Tools</a>
+    <a href="/guides.html">Guides</a>
+    <a href="/growth-expert.html">Growth Expert</a>
+    <a href="/contact.html">Let’s Talk</a>
   </div>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="about.html">About</a>
-  <a href="services.html">Services</a>
-  <details class="mobile-portfolio"><summary>Portfolio</summary><div class="mobile-submenu"><a href="portfolio.html">Samples</a><a href="tools.html">Tools</a></div></details>
-  <a href="guides.html">Guides</a>
-  <a href="growth-expert.html">Growth Expert</a>
-  <a href="cv-content-lead.pdf" download class="btn-download" style="margin-top:0.5rem;justify-content:center">⬇ Download CV</a>
-</div>
+</noscript>
 
 <!-- MAIN CONTENT -->
 <main class="cv-page">
@@ -544,21 +533,6 @@
 
 <script>
 /* THEME */
-function toggleTheme(){
-  const h=document.documentElement,dark=h.getAttribute('data-theme')==='dark';
-  h.setAttribute('data-theme',dark?'light':'dark');
-  document.querySelector('.theme-btn').textContent=dark?'🌙':'☀️';
-  localStorage.setItem('theme',dark?'light':'dark');
-}
-(function(){
-  const s=localStorage.getItem('theme')||'light';
-  document.documentElement.setAttribute('data-theme',s);
-  const b=document.querySelector('.theme-btn');
-  if(b)b.textContent=s==='dark'?'☀️':'🌙';
-})();
-
-/* MOBILE MENU */
-function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
 
 /* CV SELECTOR */
 function selectCV(card){
@@ -590,11 +564,6 @@ function printCV(){
 }
 
 /* SCROLL PROGRESS */
-window.addEventListener('scroll',()=>{
-  const t=window.scrollY,d=document.documentElement.scrollHeight-window.innerHeight;
-  const bar=document.getElementById('scroll-progress');
-  if(bar)bar.style.width=(d>0?(t/d)*100:0)+'%';
-});
 
 /* CURSOR */
 const dot=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');

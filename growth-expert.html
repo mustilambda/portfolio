@@ -60,11 +60,23 @@
   @media(max-width:600px){.hero{padding-top:calc(var(--nav-h) + 3.5rem)}.answer-map{transform:scale(.78);margin:-40px 0}.pillars,.steps,.deliverables-grid,.fit-grid{grid-template-columns:1fr}.case-top{align-items:flex-start;flex-direction:column}.case-metrics{grid-template-columns:1fr 1fr}.evidence-item figcaption{align-items:flex-start;flex-direction:column}section{padding:4.5rem 5%}.nav-logo{font-size:1.05rem}.theme-btn{width:34px;height:34px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit,.orbit-tag span{animation:none}.fade-in{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="site-navigation.css">
+<link rel="stylesheet" href="/site-navigation.css?v=2">
 </head>
 <body>
-<nav aria-label="Main navigation"><div id="scroll-progress"></div><a href="index.html" class="nav-logo">Mustansar Mahmood</a><ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li class="nav-dropdown"><a href="portfolio.html">Portfolio <span class="nav-chevron">▼</span></a><ul class="nav-submenu"><li><a href="portfolio.html">Samples</a></li><li><a href="tools.html">Tools</a></li></ul></li><li><a href="guides.html">Guides</a></li><li><a href="growth-expert.html" class="active">Growth Expert</a></li></ul><div class="nav-right"><button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button><a href="contact.html" class="btn-talk">Let's Talk</a></div><button class="menu-btn" type="button" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobileMenu">☰</button></nav>
-<div class="mobile-menu" id="mobileMenu"><a href="about.html">About</a><a href="services.html">Services</a><details class="mobile-portfolio"><summary>Portfolio</summary><div class="mobile-submenu"><a href="portfolio.html">Samples</a><a href="tools.html">Tools</a></div></details><a href="guides.html">Guides</a><a href="growth-expert.html">Growth Expert</a></div>
+<div data-site-header></div>
+<script src="/site-header.js"></script>
+<noscript>
+  <div class="site-header-fallback" role="navigation" aria-label="Main navigation">
+    <a href="/">Mustansar Mahmood</a>
+    <a href="/about.html">About</a>
+    <a href="/services.html">Services</a>
+    <a href="/portfolio.html">Samples</a>
+    <a href="/tools.html">Tools</a>
+    <a href="/guides.html">Guides</a>
+    <a href="/growth-expert.html">Growth Expert</a>
+    <a href="/contact.html">Let’s Talk</a>
+  </div>
+</noscript>
 <main>
   <header class="hero">
     <div><p class="eyebrow">Organic Growth Strategist · SEO · AEO · GEO</p><h1>Be the answer—<br><em>wherever people ask.</em></h1><p class="hero-copy">I build SEO and content strategies that turn search demand into leads. At LootBar, one organic acquisition project generated over 900 leads.</p><div class="hero-actions"><a href="https://calendly.com/itsmustansarmahmood/30min" target="_blank" rel="noopener" class="btn-primary">Book a free 30-minute call</a><a href="#case-studies" class="btn-secondary">See growth work</a></div></div>
@@ -107,10 +119,6 @@
 </main>
 <footer><span>© 2026 Mustansar Mahmood.</span><a href="mailto:itsmustansarmahmood@gmail.com" style="color:inherit">itsmustansarmahmood@gmail.com</a></footer>
 <script>
-function toggleTheme(){const h=document.documentElement;const dark=h.getAttribute('data-theme')==='dark';const next=dark?'light':'dark';h.setAttribute('data-theme',next);localStorage.setItem('theme',next);document.querySelector('.theme-btn').textContent=next==='dark'?'☀':'☾'}
-(function(){const saved=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',saved);document.querySelector('.theme-btn').textContent=saved==='dark'?'☀':'☾'})();
-function toggleMenu(){const menu=document.getElementById('mobileMenu');menu.classList.toggle('open');document.querySelector('.menu-btn').setAttribute('aria-expanded',menu.classList.contains('open'))}
-window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('scroll-progress').style.width=(max?scrollY/max*100:0)+'%'});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Mustansar Mahmood — Organic Growth Strategy","description":"Organic growth systems across SEO, AEO and GEO for traditional and AI-powered search.","email":"itsmustansarmahmood@gmail.com","areaServed":"Worldwide","founder":{"@type":"Person","name":"Mustansar Mahmood","jobTitle":"Organic Growth Strategist"},"serviceType":["Search Engine Optimization","Answer Engine Optimization","Generative Engine Optimization","Organic Growth Strategy"]}</script>
