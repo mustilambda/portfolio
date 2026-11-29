@@ -144,8 +144,7 @@
   
   }
   section.hero {
-  padding: 0 !important; 
-    padding-block: 100px 50px !important;
+    padding: calc(var(--nav-h) + 2.5rem) 0 3rem;
   }
   .hero-overlay {
     position: absolute; inset:0;
@@ -158,13 +157,12 @@
   }
   .hero-inner {
     position: relative; z-index:2;
-    width:100%; max-width:1400px; margin:0 auto;
-    padding: 0 5%;
-    display: grid; grid-template-columns: 1.4fr 1fr;
-    align-items: start; gap: 2rem;
+    width:min(90%, 76rem); margin:0 auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(14rem, 22vw, 18rem);
+    align-items: start; gap: clamp(2rem, 4vw, 4rem);
     box-sizing: border-box;
   }
-  /* .hero-content { max-width: 560px; } */
+
   .hero-tag {
     display: inline-flex; align-items: center; gap: 0.5rem;
     background: var(--accent-bg); color: var(--accent);
@@ -180,16 +178,12 @@
   }
   .hero h1 em { font-style:italic; color:var(--accent); }
   .hero-sub {
-    font-size:1rem; color:var(--muted); max-width:480px;
+    font-size:1rem; color:var(--muted); max-width:58ch;
     margin-bottom:1.75rem; line-height:1.8;
   }
-  .typewriter-wrap {height: 100%; min-height:41px; margin-bottom:0.5rem; }
-  .typewriter {
-    font-family:var(--serif); font-size:1.25rem; color:var(--accent);
-    font-style:italic; border-right:2px solid var(--accent);
-    white-space:nowrap; overflow:hidden; display:inline-block;
-  }
-  .hero-ctas { display:flex; gap:0.75rem; flex-wrap:wrap; }
+  .hero-ctas { display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; }
+  .hero-ctas .btn-primary { color:#1a1612; }
+  .hero-ctas a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   .btn-primary {
     background: var(--secondary); color:#fff; padding:0.75rem 1.6rem;
     border-radius:50px; font-size:0.92rem; font-weight:600;
@@ -211,7 +205,7 @@
     background: rgba(var(--accent-rgb), 0.07);
   }
   .btn-cv:hover { background: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(var(--accent-rgb),0.35); }
-  .hero-section-wrapper {width: fit-content; margin-left: auto;}
+  .hero-section-wrapper { min-width: 0; }
   .hero-stats-3d { width: 100%;
     display:flex; flex-direction:column; gap:0.4rem; align-items:flex-end;
   }
@@ -352,14 +346,10 @@
   .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
   .social-link svg { display: block; flex-shrink: 0; }
 
-  @media (max-width: 1200px) {
-	.hero-inner {padding : 15px 5% 0;}
-  }
   /* RESPONSIVE */
   @media(max-width:900px){
-    .hero-inner{grid-template-columns:1fr;padding-top:calc(var(--nav-h) + 2.5rem);}
-    .hero-stats-3d{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start}
-    .hero-card{min-width:140px;max-width:160px}
+    .hero-inner{grid-template-columns:minmax(0,1fr)}
+    .hero-stats-3d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));align-items:stretch}
     .services-grid{grid-template-columns:1fr 1fr}
     .about-teaser{grid-template-columns:1fr}
     .about-img-wrap{aspect-ratio:3/2}
@@ -369,11 +359,9 @@
     .nav-links{display:none}
     .nav-right .btn-talk{display:none}
     .menu-btn{display:block}
-    .hero-inner{padding:calc(var(--nav-h) + 2rem) 5% 0;grid-template-columns:1fr}
+    section.hero{padding-top:calc(var(--nav-h) + 1.75rem)}
     .hero h1{font-size:clamp(2rem,8vw,2.8rem)}
     .hero-sub{font-size:0.95rem}
-    .hero-stats-3d{flex-direction:row;flex-wrap:wrap;gap:0.5rem}
-    .hero-card{min-width:calc(50% - 0.25rem);max-width:calc(50% - 0.25rem)}
     .services-grid{grid-template-columns:1fr}
     .portfolio-grid{grid-template-columns:1fr}
     footer{flex-direction:column;text-align:center}
@@ -386,9 +374,6 @@
     #bg-canvas { display: none; }
     /* disable heavy CSS transitions on mobile */
     .service-card, .portfolio-card { transform: none !important; will-change: auto; }
-  }
-  @media (max-width: 576px) {
-	.hero-inner {padding : 0 5% 0;} 
   }
   .fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.22,1,0.36,1)}
   .fade-in.visible{opacity:1;transform:none}
@@ -447,11 +432,10 @@
 
       <h1>I help businesses generate leads through <em>organic search.</em></h1>
 
-      <div class="typewriter-wrap"><span class="typewriter" id="typewriter"></span></div>
       <p class="hero-sub">My content and SEO work has generated over 1 million organic visits. I’ve led content delivery for seven client accounts, helped businesses grow organic traffic by 1.5–2×, and generated over $40,000 in sales through email campaigns.</p>
       <div class="hero-ctas">
         <span class="mag"><a href="growth-expert.html#case-studies" class="btn-primary">View growth case studies</a></span>
-        <span class="mag"><a href="portfolio.html" class="btn-ghost">Browse writing samples</a></span>
+        <span class="mag"><a href="portfolio.html" class="btn-secondary">Browse writing samples</a></span>
         <span class="mag"><a href="cv.html" class="btn-cv">View My CV →</a></span>
       </div>
     </div>
@@ -663,18 +647,6 @@ const fadeObs=new IntersectionObserver((entries)=>{
   });
 },{threshold:0.1});
 document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
-
-/* ── TYPEWRITER ── */
-const phrases=['Content Marketing Manager.','SEO Strategist.','Team Lead & Editor.','Copywriter who converts.','AI-assisted, human-driven.'];
-let pi=0,ci=0,del=false;
-function type(){
-  const el=document.getElementById('typewriter');if(!el)return;
-  const p=phrases[pi];
-  if(!del){el.textContent=p.substring(0,ci+1);ci++;if(ci===p.length){del=true;setTimeout(type,1800);return;}}
-  else{el.textContent=p.substring(0,ci-1);ci--;if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
-  setTimeout(type,del?55:80);
-}
-type();
 
 /* ── MOBILE DETECTION — disable heavy animations ── */
 const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
