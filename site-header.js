@@ -35,7 +35,15 @@
         </ul>
         <a class="site-contact" href="/contact.html"${current('/contact.html')}>Let’s Talk</a>
       </div>
-      <button class="site-theme-toggle" type="button" aria-label="Dark mode"></button>
+      <button class="site-theme-toggle" type="button" aria-label="Dark mode">
+        <svg class="site-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="site-theme-moon" d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+          <g class="site-theme-sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/>
+          </g>
+        </svg>
+      </button>
       <span class="site-scroll-progress" aria-hidden="true"></span>
     </nav>`;
 
@@ -62,9 +70,6 @@
   function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     themeButton.setAttribute('aria-pressed', String(dark));
-    themeButton.innerHTML = dark
-      ? '<span aria-hidden="true">☀</span>'
-      : '<span aria-hidden="true">☾</span>';
   }
 
   setTheme(savedTheme === 'dark');

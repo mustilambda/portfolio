@@ -105,7 +105,20 @@ html[data-theme="dark"] nav.site-header {
   background: none;
   font: 500 17px/1 system-ui, sans-serif;
 }
-.site-theme-toggle { display: grid; place-items: center; }
+.site-theme-toggle {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  transition: background-color .18s ease, color .18s ease;
+}
+.site-theme-toggle:hover {
+  color: var(--header-accent);
+  background-color: var(--header-highlight);
+}
+.site-theme-icon { display: block; width: 19px; height: 19px; }
+.site-theme-sun,
+.site-theme-toggle[aria-pressed="true"] .site-theme-moon { display: none; }
+.site-theme-toggle[aria-pressed="true"] .site-theme-sun { display: inline; }
 .site-menu-toggle { display: none; }
 .site-scroll-progress {
   position: absolute;
