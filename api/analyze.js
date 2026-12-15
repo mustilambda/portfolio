@@ -50,6 +50,7 @@ Rules:
 - [HIGH PRIORITY] flags go on topics most searchers would expect
 - H2s must be compelling and specific, not generic section labels
 - For each likely content gap, name what may be missing and why covering it would help the reader
+- Keep the full brief under 650 words so the JSON object can finish in one response
 - Return ONLY the JSON. Nothing else.`;
 
   try {
@@ -70,8 +71,9 @@ Rules:
             { role: 'system', content: systemPrompt },
             { role: 'user', content: prompt }
           ],
+          response_format: { type: 'json_object' },
           temperature: 0.6,
-          max_tokens: 2000
+          max_tokens: 4096
         })
       });
 
@@ -100,7 +102,12 @@ Rules:
         }
         break;
       } catch (err) {
-        console.error(`Invalid OpenRouter JSON on attempt ${attempt + 1}`);
+        console.error('Invalid OpenRouter JSON:', {
+          attempt: attempt + 1,
+          model: apiData?.model,
+          finishReason: choice?.finish_reason,
+          outputLength: rawText.length,
+        });
         if (attempt === 1) {
           return res.status(502).json({ error: 'Failed to parse AI response. Please try again.' });
         }
