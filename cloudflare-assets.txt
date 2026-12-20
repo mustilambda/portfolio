@@ -3,10 +3,10 @@ android-chrome-192x192.png
 android-chrome-512x512.png
 apple-touch-icon.png
 case-study-assets/lootbar-ai-visibility.jpg
-case-study-assets/lootbar-seo-performance.jpg
+case-study-assets/lootbar-seo-performance.png
 case-study-assets/velcare-search-console-latest.png
-case-study-assets/wordlayouts-ai-visibility.jpg
-case-study-assets/wordlayouts-seo-growth.png
+case-study-assets/wordlayouts-ai-visibility.png
+case-study-assets/wordlayouts-seo-growth-current.png
 commercial-page-writing.html
 contact.html
 cta-guide.html
@@ -31,6 +31,7 @@ portfolio-saas-pdf-article.pdf
 portfolio-social-calendar.xlsx
 portfolio-ux-audit-guide.pdf
 portfolio.html
+portfolio/General-Article-Editing-Guide.docx
 portfolio/healthcare-writing.html
 portfolio/healthcare/01-sleep-deprivation.pdf
 portfolio/healthcare/02-urine-color-guide.pdf
@@ -61,3 +62,7 @@ site-navigation.css
 site.webmanifest
 tools.html
 tools/session-logout.zip
+writer-guide-article-editing.html
+writer-guide-cold-email.html
+writer-guide-content-outlines.html
+writer-guide-two-hour-copy.html
