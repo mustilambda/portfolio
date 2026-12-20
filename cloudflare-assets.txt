@@ -1,3 +1,4 @@
+_redirects
 about.html
 android-chrome-192x192.png
 android-chrome-512x512.png
@@ -58,6 +59,7 @@ reddit-strategy.html
 seo-intent-analyzer.html
 services.html
 session-logout.html
+site-header.js
 site-navigation.css
 site.webmanifest
 tools.html
