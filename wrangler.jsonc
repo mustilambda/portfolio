@@ -13,8 +13,9 @@
   },
   "routes": [
     {
-      "custom_domain": true,
-      "pattern": "mustansar.loc.cc"
+      "pattern": "mustansar.loc.cc/*",
+      "zone_name": "mustansar.loc.cc"
     }
-  ]
+  ],
+  "workers_dev": true
 }
