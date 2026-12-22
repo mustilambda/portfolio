@@ -62,6 +62,7 @@ session-logout.html
 site-header.js
 site-navigation.css
 site.webmanifest
+sitemap.xml
 tools.html
 tools/session-logout.zip
 writer-guide-article-editing.html
