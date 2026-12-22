@@ -17,5 +17,8 @@
       "zone_name": "mustansar.loc.cc"
     }
   ],
-  "workers_dev": true
+  "workers_dev": true,
+  "build": {
+    "command": "node scripts/generate-site.mjs --build"
+  }
 }
