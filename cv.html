@@ -174,7 +174,7 @@
     display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center;
   }
   .btn-download {
-    background: var(--accent); color: #fff;
+    background: var(--accent-fill); color: #fff;
     padding: 0.8rem 1.6rem; border-radius: 50px;
     font-size: 0.95rem; font-weight: 600;
     text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;
@@ -217,7 +217,7 @@
   .cv-role-card.active::after {
     content: '✓'; position: absolute; top: 0.75rem; right: 0.9rem;
     width: 20px; height: 20px; border-radius: 50%;
-    background: var(--accent); color: #fff;
+    background: var(--accent-fill); color: #fff;
     font-size: 0.65rem; display: flex; align-items: center; justify-content: center;
     font-weight: 700;
   }
@@ -233,14 +233,14 @@
     display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;
   }
   .cv-btn-view {
-    background: var(--accent); color: #fff;
+    background: var(--accent-fill); color: #fff;
     padding: 0.45rem 1rem; border-radius: 50px;
     font-size: 0.78rem; font-weight: 600;
     border: none; cursor: none; transition: all var(--transition);
     display: inline-flex; align-items: center; gap: 0.3rem;
   }
   .cv-btn-view:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(var(--accent-rgb),0.35); }
-  .cv-role-card.active .cv-btn-view { background: var(--text); }
+  .cv-role-card.active .cv-btn-view { background: var(--text); color: var(--bg); }
   .cv-btn-dl {
     border: 1.5px solid var(--border); color: var(--muted);
     padding: 0.45rem 0.9rem; border-radius: 50px;
@@ -381,7 +381,7 @@
 
   .mag { display: inline-block; }
 </style>
-<link rel="stylesheet" href="/site-navigation.css?v=2">
+<link rel="stylesheet" href="/site-navigation.css?v=3">
 <link rel="canonical" href="https://mustansar.loc.cc/cv">
 </head>
 <body>

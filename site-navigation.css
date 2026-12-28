@@ -1,3 +1,26 @@
+/* Shared color roles. Loaded after each page's own styles, so these values win. */
+:root {
+  --accent: #b5232a;
+  --accent-fill: #b5232a;
+  --accent-inverse: #ff858a;
+  --inverse-bg: #1a1612;
+}
+[data-theme="dark"] {
+  --accent: #ff858a;
+  --muted: #b3a190;
+  --inverse-bg: #2e2419;
+}
+/* Dark bands stay dark in both themes. Their children read --bg as the light text color. */
+.cta-band, .cta-section, .positioning, .process, .operator-block, .map-core {
+  --bg: #f4ebdd;
+  --accent: var(--accent-inverse);
+  background: var(--inverse-bg);
+  color: var(--bg);
+}
+
+/* Links without their own color would otherwise fall back to browser blue. */
+:where(a) { color: var(--accent); }
+
 /* Shared portfolio header */
 html body { cursor: auto !important; }
 #cursor, #cursor-ring { display: none !important; }

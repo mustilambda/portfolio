@@ -6,7 +6,7 @@
 <meta name="description" content="Get in touch with Mustansar Mahmood — Content Marketing Manager and SEO Writer available for hire and freelance work.">
 <title>Contact — Mustansar Mahmood</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -55,9 +55,9 @@
   .contact-methods { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
   .contact-method { display: flex; align-items: center; gap: 1rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; text-decoration: none; color: var(--text); transition: all var(--transition); }
   .contact-method:hover { border-color: var(--accent); background: var(--accent-bg); }
-  .method-icon { width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .method-icon { width: 40px; height: 40px; background: var(--accent-fill); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
   .method-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-  .method-val { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+  .method-val { overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 500; color: var(--text); }
   .social-row { display: flex; gap: 0.75rem; }
   .social-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1.25rem; text-decoration: none; color: var(--muted); font-size: 0.85rem; font-weight: 500; transition: all var(--transition); display: flex; align-items: center; gap: 0.5rem; }
   .social-card:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
@@ -76,7 +76,7 @@
   .form-textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .form-submit {
-    width: 100%; background: var(--accent); color: #fff; border: none;
+    width: 100%; background: var(--accent-fill); color: #fff; border: none;
     padding: 0.9rem 1.75rem; border-radius: 50px; font-size: 1rem; font-weight: 600;
     cursor: pointer; font-family: var(--sans); transition: opacity var(--transition); margin-top: 0.5rem;
   }
@@ -96,7 +96,7 @@
   .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
   .social-link svg { display: block; flex-shrink: 0; }
 
-  @media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr; gap: 3rem; } }
+  @media (max-width: 900px) { .contact-wrap { grid-template-columns: minmax(0, 1fr); gap: 3rem; } }
   @media (max-width: 600px) {
     .nav-links, .nav-right .btn-talk { display: none; }
     .menu-btn { display: block; }
@@ -143,7 +143,7 @@
 
   #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 </style>
-<link rel="stylesheet" href="/site-navigation.css?v=2">
+<link rel="stylesheet" href="/site-navigation.css?v=3">
 <link rel="canonical" href="https://mustansar.loc.cc/contact">
 </head>
 <body>
@@ -186,7 +186,7 @@
         <div class="method-icon">✉️</div>
         <div>
           <div class="method-label">Email</div>
-          <div class="method-val">itsmustansarmahmood@gmail.com</div>
+          <div class="method-val">itsmustansarmahmood@<wbr>gmail.com</div>
         </div>
       </a>
       <a href="https://calendly.com/itsmustansarmahmood/30min" target="_blank" class="contact-method">

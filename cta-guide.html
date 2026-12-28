@@ -6,7 +6,7 @@
 <meta name="description" content="The Expert's Guide to Writing High-Converting CTAs — CRO data, practitioner playbooks, and real-world teardowns by Mustansar Mahmood.">
 <title>High-Converting CTA Guide — Mustansar Mahmood</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -100,8 +100,8 @@
   .info-box h4 { font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: .65rem; }
   .info-box p { font-size: .9rem; color: var(--muted); margin-bottom: 0; }
   .info-box ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: .35rem; }
-  .info-box li { font-size: .9rem; color: var(--muted); display: flex; gap: .6rem; }
-  .info-box li::before { content: '→'; color: var(--accent); flex-shrink: 0; font-weight: 700; }
+  .info-box li { font-size: .9rem; color: var(--muted); position: relative; padding-left: 1.5rem; }
+  .info-box li::before { content: '→'; color: var(--accent); position: absolute; left: 0; font-weight: 700; }
 
   /* WARNING BOX */
   .warn-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
@@ -207,8 +207,9 @@
     body { cursor: auto; }
     #cursor, #cursor-ring { display: none; }
   }
+  @media (max-width: 600px) { table { display: block; max-width: 100%; overflow-x: auto; } }
 </style>
-<link rel="stylesheet" href="/site-navigation.css?v=2">
+<link rel="stylesheet" href="/site-navigation.css?v=3">
 <link rel="canonical" href="https://mustansar.loc.cc/cta-guide">
 </head>
 <body>
