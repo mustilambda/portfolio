@@ -31,28 +31,6 @@
   }
   html { scroll-behavior: smooth; }
   body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.7; transition: background var(--transition), color var(--transition); }
-
-  /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; background: rgba(var(--bg-rgb),.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-family: var(--serif); font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color var(--transition); position: relative; }
-  .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .3s ease; transform-origin: left; }
-  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
-  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-  .nav-right { display: flex; align-items: center; gap: 1rem; }
-  .theme-btn { background: none; border: 1px solid var(--border); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1rem; color: var(--muted); transition: all var(--transition); display: flex; align-items: center; justify-content: center; }
-  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-talk { background: var(--secondary); color: #fff; padding: .5rem 1.25rem; border-radius: 50px; font-size: .875rem; font-weight: 600; text-decoration: none; transition: all var(--transition); box-shadow: 0 4px 14px rgba(var(--secondary-rgb),.35); }
-  .btn-talk:hover { transform: translateY(-2px); }
-  .menu-btn { display: none; background: none; border: none; cursor: pointer; color: var(--text); font-size: 1.4rem; }
-  .mobile-menu { display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1.5rem 5%; z-index: 99; flex-direction: column; gap: 1.25rem; }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.05rem; font-weight: 500; }
-  #scroll-progress { position: absolute; bottom: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 101; transition: width .1s linear; border-radius: 0 2px 2px 0; box-shadow: 0 0 6px rgba(var(--accent-rgb),.5); }
-
-  /* LAYOUT */
-  #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   .page-wrap { position: relative; z-index: 1; }
 
   /* GUIDE HERO */
@@ -189,33 +167,18 @@
   .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
   .social-link svg { display: block; flex-shrink: 0; }
 
-  .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
-  .fade-in.visible { opacity: 1; transform: none; }
-
-  /* CURSOR */
-  body { cursor: none; }
-  #cursor { position: fixed; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s; }
-  #cursor-ring { position: fixed; width: 38px; height: 38px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); opacity: 0.45; transition: width 0.25s, height 0.25s, opacity 0.2s; }
-  .cursor-hover #cursor { width: 22px; height: 22px; }
-  .cursor-hover #cursor-ring { width: 54px; height: 54px; opacity: 0.25; }
-
   @media(max-width:900px) { .stage-grid { grid-template-columns: 1fr; } .rollout-grid { grid-template-columns: 1fr; } }
   @media(max-width:600px) {
-    .nav-links, .nav-right .btn-talk { display: none; }
-    .menu-btn { display: block; }
     footer { flex-direction: column; text-align: center; }
     body { cursor: auto; }
-    #cursor, #cursor-ring { display: none; }
   }
   @media (max-width: 600px) { table { display: block; max-width: 100%; overflow-x: auto; } }
 </style>
 <link rel="stylesheet" href="/site-navigation.css?v=3">
+<link rel="stylesheet" href="/site-pages.css?v=1">
 <link rel="canonical" href="https://mustansar.loc.cc/cta-guide">
 </head>
 <body>
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<canvas id="bg-canvas"></canvas>
 
 <div data-site-header></div>
 <script src="/site-header.js"></script>
@@ -235,16 +198,16 @@
 <div class="page-wrap">
 
 <!-- HERO -->
-<div class="guide-hero fade-in">
-  <a href="guides.html" class="back-link">← Back to Guides</a>
+<div class="guide-hero">
+  <a href="guides.html" class="back-link">Back to Guides</a>
   <div class="guide-eyebrow">
     <span class="tag tag-cat">Copywriting &amp; CRO</span>
-    <span class="tag tag-time">⏱ 25 min read · 10 parts</span>
+    <span class="tag tag-time">25 min read · 10 parts</span>
   </div>
   <h1>The Expert's Guide to Writing<br><em>High-Converting CTAs</em></h1>
   <p class="lead">A comprehensive reference combining CRO data, practitioner playbooks, and real-world teardowns — built for content teams who need to get this right the first time.</p>
-  <button class="toc-toggle-btn" onclick="toggleTOC()">
-    <span>📋</span> Table of Contents
+  <button type="button" class="toc-toggle-btn" aria-expanded="false" aria-controls="tocBox" onclick="toggleTOC()">
+    Table of Contents
   </button>
   <div class="toc-box" id="tocBox">
     <h4>10 Parts — Jump to any section</h4>
@@ -267,7 +230,7 @@
 <div class="guide-body">
 
   <!-- PART 1 -->
-  <div class="part fade-in" id="part1">
+  <div class="part" id="part1">
     <span class="part-label">Part 01</span>
     <h2>Foundational Principles — Start Here</h2>
     <p>Before any data, tactics, or templates — these are the first-principles rules that underpin every high-converting CTA.</p>
@@ -334,7 +297,7 @@
   <hr class="part-divider">
 
   <!-- PART 2 -->
-  <div class="part fade-in" id="part2">
+  <div class="part" id="part2">
     <span class="part-label">Part 02</span>
     <h2>Core Principles — What the Research Says</h2>
 
@@ -411,7 +374,7 @@
   <hr class="part-divider">
 
   <!-- PART 3 -->
-  <div class="part fade-in" id="part3">
+  <div class="part" id="part3">
     <span class="part-label">Part 03</span>
     <h2>CTA Types — Where Each One Wins</h2>
 
@@ -435,7 +398,7 @@
   <hr class="part-divider">
 
   <!-- PART 4 -->
-  <div class="part fade-in" id="part4">
+  <div class="part" id="part4">
     <span class="part-label">Part 04</span>
     <h2>CTA Placement</h2>
 
@@ -480,7 +443,7 @@
   <hr class="part-divider">
 
   <!-- PART 5 -->
-  <div class="part fade-in" id="part5">
+  <div class="part" id="part5">
     <span class="part-label">Part 05</span>
     <h2>CTA by Funnel Stage</h2>
     <p>Blasting BOFU CTAs at TOFU traffic wastes the impression. Match the CTA to the stage.</p>
@@ -490,28 +453,28 @@
         <span class="stage-label">TOFU · Awareness</span>
         <h4>Visitor Mindset</h4>
         <p>"I have a problem"</p>
-        <p style="margin-top:.4rem;font-size:.82rem;">Educational, zero commitment CTAs only.</p>
+        <p style="margin-top:.4rem;">Educational, zero commitment CTAs only.</p>
         <div class="example">"Get the free guide" / "See the calculator"</div>
       </div>
       <div class="stage-card">
         <span class="stage-label">MOFU · Consideration</span>
         <h4>Visitor Mindset</h4>
         <p>"What are my options?"</p>
-        <p style="margin-top:.4rem;font-size:.82rem;">Differentiation, trial, comparison.</p>
+        <p style="margin-top:.4rem;">Differentiation, trial, comparison.</p>
         <div class="example">"Compare plans" / "Start free trial"</div>
       </div>
       <div class="stage-card">
         <span class="stage-label">BOFU · Decision</span>
         <h4>Visitor Mindset</h4>
         <p>"Which one do I choose?"</p>
-        <p style="margin-top:.4rem;font-size:.82rem;">High commitment, low ambiguity.</p>
+        <p style="margin-top:.4rem;">High commitment, low ambiguity.</p>
         <div class="example">"Talk to sales" / "Get started — $X/mo"</div>
       </div>
       <div class="stage-card">
         <span class="stage-label">Re-engagement</span>
         <h4>Visitor Mindset</h4>
         <p>"Should I stay?"</p>
-        <p style="margin-top:.4rem;font-size:.82rem;">Habit-building, value reinforcement.</p>
+        <p style="margin-top:.4rem;">Habit-building, value reinforcement.</p>
         <div class="example">"Resume your streak" / "Try the new feature"</div>
       </div>
     </div>
@@ -520,7 +483,7 @@
   <hr class="part-divider">
 
   <!-- PART 6 -->
-  <div class="part fade-in" id="part6">
+  <div class="part" id="part6">
     <span class="part-label">Part 06</span>
     <h2>Urgency, Scarcity &amp; the Legal Stakes</h2>
 
@@ -564,7 +527,7 @@
   <hr class="part-divider">
 
   <!-- PART 7 -->
-  <div class="part fade-in" id="part7">
+  <div class="part" id="part7">
     <span class="part-label">Part 07</span>
     <h2>CTA Design Principles</h2>
 
@@ -617,7 +580,7 @@
   <hr class="part-divider">
 
   <!-- PART 8 -->
-  <div class="part fade-in" id="part8">
+  <div class="part" id="part8">
     <span class="part-label">Part 08</span>
     <h2>A/B Testing CTAs</h2>
 
@@ -648,7 +611,7 @@
   <hr class="part-divider">
 
   <!-- PART 9 -->
-  <div class="part fade-in" id="part9">
+  <div class="part" id="part9">
     <span class="part-label">Part 09</span>
     <h2>CTA Audit Checklist — Hand to Writers &amp; Editors</h2>
     <p>Every CTA in production should pass the following before it goes live:</p>
@@ -709,7 +672,7 @@
   <hr class="part-divider">
 
   <!-- PART 10 -->
-  <div class="part fade-in" id="part10">
+  <div class="part" id="part10">
     <span class="part-label">Part 10</span>
     <h2>Staged Rollout Recommendations</h2>
 
@@ -757,7 +720,7 @@
   <hr class="part-divider">
 
   <!-- CAVEATS -->
-  <div class="part fade-in">
+  <div class="part">
     <h3>A note on the statistics in this guide</h3>
     <div class="caveat-box">
       <h4>Important caveats</h4>
@@ -777,13 +740,13 @@
 <!-- FOOTER -->
 <footer>
   <div class="social-links">
-    <a href="https://linkedin.com/in/mustansarmahmood" target="_blank" class="social-link" title="LinkedIn">
+    <a href="https://linkedin.com/in/mustansarmahmood" target="_blank" class="social-link" aria-label="LinkedIn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
     </a>
-    <a href="https://wa.me/923000853448" target="_blank" class="social-link" title="WhatsApp">
+    <a href="https://wa.me/923000853448" target="_blank" class="social-link" aria-label="WhatsApp">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
-    <a href="mailto:itsmustansarmahmood@gmail.com" class="social-link" title="Email">
+    <a href="mailto:itsmustansarmahmood@gmail.com" class="social-link" aria-label="Email">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
     </a>
   </div>
@@ -793,51 +756,8 @@
 </div><!-- /page-wrap -->
 
 <script>
-  function toggleTOC(){document.getElementById('tocBox').classList.toggle('open');}
-  const fo=new IntersectionObserver((e)=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('visible'),i*80);fo.unobserve(en.target);}});},{threshold:0.05});
-  document.querySelectorAll('.fade-in').forEach(el=>fo.observe(el));
+  function toggleTOC(){const open=document.getElementById('tocBox').classList.toggle('open');document.querySelector('.toc-toggle-btn').setAttribute('aria-expanded',String(open));}
 
-  /* BG CANVAS */
-  (function(){
-    const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
-    let W,H;
-    function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
-    resize();window.addEventListener('resize',resize);
-    const words=['CTA','CTR','CRO','CONVERT','CLICK','COPY','BOFU','TOFU','A/B','UX','CTA','202%','VCVR','LIFT'];
-    const particles=[];
-    for(let i=0;i<32;i++){const isW=Math.random()>.42;particles.push({x:Math.random()*1600,y:Math.random()*1000,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,alpha:Math.random()*.09+.03,size:isW?(Math.random()*6+8):(Math.random()*3+2),word:isW?words[Math.floor(Math.random()*words.length)]:null,rot:Math.random()*Math.PI*2,rotV:(Math.random()-.5)*.003});}
-    let mx=800,my=500;
-    window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-    function isDark(){return document.documentElement.getAttribute('data-theme')==='dark';}
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      const aC=isDark()?'224,48,53':'193,39,45',gC=isDark()?'109,184,116':'141,202,147';
-      particles.forEach(p=>{
-        p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;
-        if(p.x<-80)p.x=W+80;if(p.x>W+80)p.x=-80;if(p.y<-80)p.y=H+80;if(p.y>H+80)p.y=-80;
-        const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<140){const f=(140-d)/140*.45;p.x+=(dx/d)*f;p.y+=(dy/d)*f;}
-        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.alpha;
-        if(p.word){ctx.font=`600 ${p.size}px 'Plus Jakarta Sans',sans-serif`;ctx.fillStyle=`rgba(${aC},1)`;ctx.fillText(p.word,0,0);}
-        else{ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);ctx.fillStyle=`rgba(${gC},1)`;ctx.fill();}
-        ctx.restore();
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
-  })();
-
-  // Cursor
-  (function(){
-    var cursor=document.getElementById('cursor');
-    var ring=document.getElementById('cursor-ring');
-    if(!cursor||!ring)return;
-    var mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cursor.style.transform=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;});
-    document.addEventListener('mouseover',function(e){if(e.target.matches('a,button,input,textarea,select')){document.body.classList.add('cursor-hover');}else{document.body.classList.remove('cursor-hover');}});
-    function loop(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;requestAnimationFrame(loop);}
-    loop();
-  })();
 </script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>

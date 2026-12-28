@@ -1,0 +1,136 @@
+/* Shared styles for every page except the homepage. Loaded after site-navigation.css. */
+:root {
+  --line: #cfc0ac;
+  --border: #cfc0ac;
+  --radius: 6px;
+  --on-secondary: #18291b;
+  --positive: #2f6538;
+}
+[data-theme="dark"] {
+  --line: #4b4137;
+  --border: #4b4137;
+  --positive: #8dca93;
+}
+
+body { font-size: 1rem; line-height: 1.7; }
+img { max-width: 100%; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap { width: min(90%, 76rem); margin-inline: auto; }
+.band { padding: 6rem 0; }
+.band.tint { background: var(--bg2); }
+.band h2, .cta-band h2 { font: 400 clamp(2rem, 3.5vw, 3rem)/1.15 var(--serif); letter-spacing: -0.02em; }
+.text-link { color: var(--accent); font-weight: 600; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* Page opening */
+.page-hero { width: min(90%, 76rem); max-width: none; margin-inline: auto; padding: calc(var(--nav-h) + 4rem) 0 3.5rem; }
+.page-title { font: 400 clamp(2.4rem, 5vw, 4rem)/1.08 var(--serif); letter-spacing: -0.03em; }
+.page-title em { color: var(--accent); }
+.page-sub { color: var(--muted); font-size: 1.08rem; max-width: 60ch; margin-top: 1.25rem; }
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-ghost, .cta-btn, .form-submit, .download {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.6rem;
+  border: 1.5px solid transparent; border-radius: 50px;
+  font: 600 0.95rem/1.3 var(--sans); text-align: center; text-decoration: none; box-shadow: none;
+}
+.btn-primary, .cta-btn, .form-submit, .download { background: #8dca93; color: var(--on-secondary); }
+.btn-primary:hover, .cta-btn:hover, .form-submit:hover, .download:hover { background: #a2d6a7; opacity: 1; transform: none; box-shadow: none; }
+.btn-secondary, .btn-ghost { background: none; border-color: currentColor; color: inherit; }
+.btn-secondary:hover, .btn-ghost:hover { border-color: currentColor; color: var(--accent); transform: none; }
+.actions, .cta-btns, .cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.75rem; }
+
+/* Closing band */
+.cta-band { padding: 6rem 5%; text-align: left; }
+.cta-band > * { width: min(100%, 76rem); max-width: 76rem; margin-inline: auto; }
+.cta-band p { color: #cfc3b3; font-size: 1.05rem; margin: 1rem auto 2rem; }
+
+/* Preview grid used by Portfolio, Tools and Healthcare */
+.preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 3rem; }
+.preview { position: relative; }
+.preview.hidden { display: none; }
+.preview img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.preview h2, .preview h3 { font: 400 1.55rem/1.25 var(--serif); margin: 1.25rem 0 0.5rem; }
+.preview p { color: var(--muted); max-width: 62ch; }
+.preview .kind { color: var(--muted); font-size: 0.9rem; font-weight: 600; margin-top: 0.75rem; }
+.preview .open { display: inline-block; margin-top: 0.75rem; }
+.preview .open::after { content: ''; position: absolute; inset: 0; }
+.preview:hover .open { text-decoration-thickness: 2px; }
+
+footer { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.5rem 5%; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+.footer-copy { color: var(--muted); font-size: 0.875rem; }
+.social-links { display: flex; gap: 0.5rem; }
+.social-link { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); }
+.social-link:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+
+/* Guides and tool pages: one reading style over each page's own layout */
+.back-link, .breadcrumb, .breadcrumb a { color: var(--muted); font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+.back-link:hover, .breadcrumb a:hover { color: var(--accent); }
+.guide-hero h1, .guide-main-title, .guide-headline, .article-title, .editing-guide h1, .page-header h1, main > .hero h1 {
+  font: 400 clamp(2.3rem, 4.6vw, 3.6rem)/1.1 var(--serif); letter-spacing: -0.03em;
+}
+.guide-hero .lead, .guide-intro, .guide-subtitle, .guide-lede, .page-header .lead, .page-header p, .hero-copy { font-size: 1.08rem; line-height: 1.7; }
+.tag, .guide-cat-tag, .guide-tag, .article-tag, .section-label, .part-label, .section-num, .stage-label, .phase-label, .toc-title, .field-note-label, .prompt-label,
+.ac-label, .voc-title, .icp-title, .rollout-card .phase, .recommended-label, .operator-label, .layer-tag, .info-box h4, .warn-box h4, .checklist-section h4 {
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.tag, .guide-cat-tag, .guide-tag, .article-tag { padding: 0; border: 0; background: none; color: var(--accent); }
+.guide-tag::before { display: none; }
+.tag-time { color: var(--muted); }
+.meta-pill, .meta-item { padding: 0; border: 0; background: none; color: var(--muted); font-size: 0.95rem; }
+.guide-meta { padding: 0; border: 0; background: none; }
+.rollout-card .phase, .recommended-label { color: var(--positive); }
+.part p, .section-body, .section-body p, .step-content p, .step-content span, .guide-body p, .guide-body ul, .guide-body ol, .guide-section p, .answer-box p,
+.phase-card p, .guide-list li, .bonus-list li, .info-box p, .info-box li, .warn-box p, .warn-box li, .caveat-box li, .voc-box p, .voc-box ol li, .checklist li,
+.priority-item p, .callout p, .tip-box p, .field-note-body p, .how-text strong, .step-content strong, .guide-cta p { font-size: 1rem; }
+.stage-card p, .rollout-card li, .audience-card p, .rule-card p, .rule-card h5, .phase-content p, .checklist-item, .stat-desc, .stat-label, .how-text span,
+.toc-list a, .icp-row, .icp-result-doubt, .stage-card .example, .feature p, .tool-pill, .tool-pill .tool-label, table, .guide-table, .prompt-block pre, .prompt-box { font-size: 0.95rem; }
+th, .guide-table th { font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+.icp-box, .voc-box, .bonus-box { background: var(--bg2); border-color: var(--line); }
+.guide-cta { text-align: left; border-radius: 6px; }
+
+.layer-tag { padding: 0; background: none; color: var(--accent); }
+.copy-btn, .btn-copy, .btn-analyze { min-height: 44px; font-size: 0.95rem; }
+.copy-btn.copied { background: #8dca93; color: var(--on-secondary); }
+.btn-copy.copied { border-color: var(--positive); color: var(--positive); }
+.btn-analyze:hover { transform: none; box-shadow: none; }
+code { color: var(--text); }
+.prompt-label, .input-label { color: var(--text); font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+.char-hint, .tool-card-header p { font-size: 0.9rem; }
+
+.tool-card, .feature, .note { border-radius: 6px; }
+.results-label, .layer-content .high-priority, .layer-content .h2-label { font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+.layer-content { font-size: 1rem; }
+.breadcrumb span { opacity: 1; }
+
+.audience-card .ac-label, .voc-box .voc-title, .icp-box .icp-title, .prompt-block .prompt-label, .caveat-box h4 { font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+.toc-toggle-btn, .toc-num, .step-num, .operator-example, .caveat-box p, .rollout-card p, .tool-card .tool-card-header p, code { font-size: 0.9rem; }
+.operator-label, .operator-example { opacity: 0.85; }
+
+.editing-guide h2, .editing-guide h3 { font-family: var(--serif); letter-spacing: -0.01em; }
+.editing-guide .guide-contents h2 { font: 600 1rem/1.4 var(--sans); }
+.editing-guide .guide-contents { border-radius: 6px; }
+.part h3, .sub-heading, .how-section h2, .section-heading { line-height: 1.3; }
+.toc-toggle-btn { min-height: 44px; font-family: var(--sans); font-weight: 600; }
+.feature h3, .step-card h3 { font-weight: 600; }
+.step-card p { font-size: 0.95rem; }
+.steps li span strong { display: inline; margin: 0; }
+
+@media (max-width: 900px) {
+  .band, .cta-band { padding-block: 4.5rem; }
+}
+@media (max-width: 700px) {
+  .page-hero { padding: calc(var(--nav-h) + 2.5rem) 0 2.5rem; }
+  .preview-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .input-wrap textarea { min-height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

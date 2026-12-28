@@ -1,7 +1,8 @@
 (() => {
   const mount = document.querySelector('[data-site-header]');
   const root = document.documentElement;
-  const path = location.pathname.replace(/\/$/, '/index.html');
+  // Cloudflare serves /about for about.html, so compare against the file name.
+  const path = location.pathname.replace(/\/$/, '/index.html').replace(/\/([^/.]+)$/, '/$1.html');
   const current = (href) => path === href ? ' aria-current="page"' : '';
   const section = (active) => active ? ' data-section-current' : '';
   const guidePage = /\/(?:writer-guide-|commercial-page-writing|cta-guide|infographic-prompt|internal-linking-guide|rank-higher-google|reddit-strategy)/.test(path);
