@@ -3,392 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mustansar Mahmood — CV & Resume. Content Marketing Manager & Senior SEO Writer.">
+<meta name="description" content="Mustansar Mahmood — CV & Resume. Organic Growth Strategist in Lahore, Pakistan. CV versions for content management, writing, and growth roles.">
 <title>CV — Mustansar Mahmood</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #f4ebdd;
-    --bg-rgb: 244,235,221;
-    --bg2: #ede0cc;
-    --bg2-rgb: 237,224,204;
-    --bg3: #e5d3b8;
-    --text: #1a1612;
-    --muted: #6b5e4e;
-    --accent: #c1272d;
-    --accent-rgb: 193,39,45;
-    --accent-bg: #f7dede;
-    --secondary: #8dca93;
-    --secondary-rgb: 141,202,147;
-    --border: rgba(26,22,18,0.12);
-    --nav-h: 68px;
-    --serif: 'DM Serif Display', serif;
-    --sans: 'Plus Jakarta Sans', sans-serif;
-    --radius: 12px;
-    --transition: 0.3s ease;
+    --bg: #f4ebdd; --bg2: #ede0cc; --text: #1a1612; --muted: #6b5e4e;
+    --accent-bg: #f7dede; --nav-h: 68px;
+    --serif: 'DM Serif Display', serif; --sans: 'Plus Jakarta Sans', sans-serif;
   }
-  [data-theme="dark"] {
-    --bg: #18130e;
-    --bg-rgb: 24,19,14;
-    --bg2: #231c15;
-    --bg2-rgb: 35,28,21;
-    --bg3: #2e2419;
-    --text: #f4ebdd;
-    --muted: #9a8878;
-    --accent: #e03035;
-    --accent-rgb: 224,48,53;
-    --accent-bg: #2e1112;
-    --secondary: #6db874;
-    --secondary-rgb: 109,184,116;
-    --border: rgba(244,235,221,0.1);
-  }
+  [data-theme="dark"] { --bg: #18130e; --bg2: #231c15; --text: #f4ebdd; --accent-bg: #2e1112; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); }
 
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    transition: background var(--transition), color var(--transition);
-    cursor: none;
-    min-height: 100vh;
-  }
+  .cv-page { width: min(90%, 76rem); margin: 0 auto; padding: calc(var(--nav-h) + 4rem) 0 6rem; }
+  .cv-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 3rem; }
+  .cv-page-title { font: 400 clamp(2.4rem, 5vw, 4rem)/1.08 var(--serif); letter-spacing: -0.03em; }
+  .cv-page-title em { color: var(--accent); }
+  .cv-page-sub { color: var(--muted); font-size: 1.08rem; margin-top: 1rem; max-width: 60ch; }
 
-  /* CURSOR */
-  #cursor {
-    position: fixed; width: 12px; height: 12px;
-    background: var(--accent); border-radius: 50%;
-    pointer-events: none; z-index: 9999;
-    transform: translate(-50%,-50%); mix-blend-mode: multiply;
-    transition: width 0.2s, height 0.2s;
-  }
-  #cursor-ring {
-    position: fixed; width: 38px; height: 38px;
-    border: 1.5px solid var(--accent); border-radius: 50%;
-    pointer-events: none; z-index: 9998;
-    transform: translate(-50%,-50%); opacity: 0.45;
-    transition: width 0.25s, height 0.25s;
-  }
-  .cursor-hover #cursor { width: 22px; height: 22px; }
-  .cursor-hover #cursor-ring { width: 54px; height: 54px; opacity: 0.25; }
+  .btn-print, .cv-btn-view, .cv-btn-dl, .cv-tb-btn, .btn-download { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.2rem; border: 1.5px solid currentColor; border-radius: 50px; background: none; color: inherit; font: 600 0.95rem var(--sans); text-decoration: none; }
+  .btn-print:hover, .cv-btn-dl:hover, .cv-btn-view:hover { color: var(--accent); }
+  .cv-btn-view[aria-pressed="true"] { background: #8dca93; border-color: #8dca93; color: var(--on-secondary); }
 
-  /* BG CANVAS */
-  #bg-canvas {
-    position: fixed; inset: 0;
-    width: 100%; height: 100%;
-    pointer-events: none; z-index: 0;
-  }
+  .cv-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+  .cv-role-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 6px; }
+  .cv-role-card.active { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .cv-role-title { font: 400 1.45rem/1.25 var(--serif); }
+  .cv-role-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .cv-role-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    height: var(--nav-h);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5%;
-    background: rgba(var(--bg-rgb), 0.88);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo { font-family: var(--serif); font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
-    transition: color var(--transition); position: relative;
-  }
-  .nav-links a::after {
-    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
-    height: 2px; background: var(--accent);
-    transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
-  }
-  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
-  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-  .nav-right { display: flex; align-items: center; gap: 1rem; }
-  .theme-btn {
-    background: none; border: 1px solid var(--border); border-radius: 50%;
-    width: 36px; height: 36px; cursor: none; font-size: 1rem;
-    color: var(--muted); transition: all var(--transition);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-talk {
-    background: var(--secondary); color: #fff; padding: 0.5rem 1.25rem;
-    border-radius: 50px; font-size: 0.875rem; font-weight: 600;
-    text-decoration: none; transition: all var(--transition);
-    box-shadow: 0 4px 14px rgba(var(--secondary-rgb),0.35);
-  }
-  .btn-talk:hover { transform: translateY(-2px); }
-  .menu-btn { display: none; background: none; border: none; cursor: none; color: var(--text); font-size: 1.4rem; }
-  .mobile-menu {
-    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
-    background: var(--bg); border-bottom: 1px solid var(--border);
-    padding: 1.5rem 5%; z-index: 99; flex-direction: column; gap: 1.25rem;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.05rem; font-weight: 500; }
+  .cv-viewer-wrap { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .cv-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1.25rem; background: var(--inverse-bg); color: #f4ebdd; }
+  .cv-toolbar-name { font: 400 1.2rem var(--serif); }
+  .cv-toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .cv-tb-btn:hover { background: #f4ebdd; color: #1a1612; }
+  .cv-embed { display: block; width: 100%; height: 900px; border: 0; background: #fff; }
+  .cv-fallback { display: none; padding: 3rem; text-align: center; }
+  .cv-fallback p { margin-bottom: 1rem; }
 
-  /* SCROLL PROGRESS */
-  #scroll-progress {
-    position: absolute; bottom: 0; left: 0; height: 3px; width: 0%;
-    background: var(--accent); z-index: 101; transition: width 0.1s linear;
-    border-radius: 0 2px 2px 0; box-shadow: 0 0 6px rgba(193,39,45,0.5);
-  }
+  .cv-highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .cv-hl-val { font: 400 2.6rem/1.1 var(--serif); color: var(--accent); }
+  .cv-hl-label { color: var(--muted); }
 
-  /* PAGE LAYOUT */
-  .cv-page {
-    position: relative; z-index: 1;
-    padding: calc(var(--nav-h) + 4rem) 5% 5rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  /* PAGE HEADER */
-  .cv-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-    animation: riseUp 0.8s cubic-bezier(0.22,1,0.36,1) both;
-  }
-  @keyframes riseUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
-
-  .cv-header-left {}
-  .cv-page-tag {
-    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.5rem; display: block;
-  }
-  .cv-page-title {
-    font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.4rem);
-    letter-spacing: -0.03em; line-height: 1.1; color: var(--text);
-  }
-  .cv-page-title em { font-style: italic; color: var(--accent); }
-  .cv-page-sub {
-    color: var(--muted); font-size: 1rem; margin-top: 0.5rem; line-height: 1.6;
-  }
-
-  .cv-actions {
-    display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center;
-  }
-  .btn-download {
-    background: var(--accent); color: #fff;
-    padding: 0.8rem 1.6rem; border-radius: 50px;
-    font-size: 0.95rem; font-weight: 600;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;
-    transition: all var(--transition);
-    box-shadow: 0 4px 16px rgba(var(--accent-rgb),0.3);
-  }
-  .btn-download:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(var(--accent-rgb),0.45); }
-  .btn-print {
-    border: 1.5px solid var(--border); color: var(--text);
-    padding: 0.8rem 1.4rem; border-radius: 50px;
-    font-size: 0.92rem; font-weight: 500;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
-    transition: all var(--transition); background: rgba(var(--bg-rgb),0.6); backdrop-filter: blur(8px);
-    cursor: none;
-  }
-  .btn-print:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-  /* CV SELECTOR */
-  .cv-selector {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
-    animation: riseUp 0.85s cubic-bezier(0.22,1,0.36,1) 0.1s both;
-  }
-  .cv-role-card {
-    background: var(--bg2);
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.4rem 1.3rem;
-    cursor: none;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    position: relative;
-  }
-  .cv-role-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(var(--accent-rgb),0.12); }
-  .cv-role-card.active { border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 6px 24px rgba(var(--accent-rgb),0.15); }
-  .cv-role-card.active::after {
-    content: '✓'; position: absolute; top: 0.75rem; right: 0.9rem;
-    width: 20px; height: 20px; border-radius: 50%;
-    background: var(--accent); color: #fff;
-    font-size: 0.65rem; display: flex; align-items: center; justify-content: center;
-    font-weight: 700;
-  }
-  .cv-role-tag {
-    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.09em; color: var(--accent);
-  }
-  .cv-role-title {
-    font-family: var(--serif); font-size: 1.1rem; line-height: 1.25; color: var(--text);
-  }
-  .cv-role-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; flex: 1; }
-  .cv-role-actions {
-    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;
-  }
-  .cv-btn-view {
-    background: var(--accent); color: #fff;
-    padding: 0.45rem 1rem; border-radius: 50px;
-    font-size: 0.78rem; font-weight: 600;
-    border: none; cursor: none; transition: all var(--transition);
-    display: inline-flex; align-items: center; gap: 0.3rem;
-  }
-  .cv-btn-view:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(var(--accent-rgb),0.35); }
-  .cv-role-card.active .cv-btn-view { background: var(--text); }
-  .cv-btn-dl {
-    border: 1.5px solid var(--border); color: var(--muted);
-    padding: 0.45rem 0.9rem; border-radius: 50px;
-    font-size: 0.78rem; font-weight: 600;
-    text-decoration: none; transition: all var(--transition);
-    display: inline-flex; align-items: center; gap: 0.3rem;
-  }
-  .cv-btn-dl:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* CV VIEWER */
-  .cv-viewer-wrap {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 40px rgba(26,22,18,0.1);
-    animation: riseUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.15s both;
-    position: relative;
-  }
-
-  /* Toolbar above PDF */
-  .cv-toolbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0.85rem 1.25rem;
-    background: var(--bg3);
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap; gap: 0.6rem;
-  }
-  .cv-toolbar-info {
-    display: flex; align-items: center; gap: 0.6rem;
-  }
-  .cv-toolbar-dot {
-    width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
-  .cv-toolbar-label {
-    font-size: 0.8rem; font-weight: 600; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.07em;
-  }
-  .cv-toolbar-name {
-    font-family: var(--serif); font-size: 0.95rem; color: var(--text);
-  }
-  .cv-toolbar-actions { display: flex; gap: 0.5rem; }
-  .cv-tb-btn {
-    background: var(--bg); border: 1px solid var(--border);
-    border-radius: 8px; padding: 0.35rem 0.75rem;
-    font-size: 0.78rem; font-weight: 600; color: var(--muted);
-    cursor: none; transition: all var(--transition); text-decoration: none;
-    display: inline-flex; align-items: center; gap: 0.3rem;
-  }
-  .cv-tb-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* PDF embed */
-  .cv-embed {
-    width: 100%;
-    height: 85vh;
-    min-height: 600px;
-    border: none;
-    display: block;
-    background: #fff;
-  }
-
-  /* Fallback for mobile/unsupported */
-  .cv-fallback {
-    display: none;
-    padding: 3rem;
-    text-align: center;
-  }
-  .cv-fallback p { color: var(--muted); margin-bottom: 1.5rem; }
-
-  /* CV HIGHLIGHTS STRIP */
-  .cv-highlights {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    animation: riseUp 1s cubic-bezier(0.22,1,0.36,1) 0.3s both;
-  }
-  .cv-highlight-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.1rem 1.2rem;
-    transition: all 0.3s ease;
-    cursor: default;
-  }
-  .cv-highlight-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(var(--accent-rgb),0.1);
-  }
-  .cv-hl-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
-  .cv-hl-val {
-    font-family: var(--serif); font-size: 1.5rem; color: var(--text);
-    line-height: 1; margin-bottom: 0.2rem;
-  }
-  .cv-hl-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
-
-  /* FOOTER */
-  footer {
-    position: relative; z-index: 1;
-    background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem 5%;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
-  }
-  .footer-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--text); }
-  .footer-links { display: flex; gap: 1.5rem; list-style: none; }
-  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color var(--transition); }
-  .footer-links a:hover { color: var(--accent); }
-  .footer-copy { color: var(--muted); font-size: 0.8rem; }
-  .social-links { display: flex; gap: 0.5rem; }
-  .social-link {
-    width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: all var(--transition);
-  }
-  .social-link:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.15); }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .cv-selector { grid-template-columns: 1fr; }
-    .cv-highlights { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .cv-selector { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 600px) {
-    .nav-links { display: none; }
-    .nav-right .btn-talk { display: none; }
-    .menu-btn { display: block; }
-    .cv-embed { height: 60vh; min-height: 400px; }
-    .cv-highlights { grid-template-columns: 1fr 1fr; }
-    footer { flex-direction: column; text-align: center; }
-    .footer-links { justify-content: center; flex-wrap: wrap; }
-    body { cursor: auto; }
-    #cursor, #cursor-ring { display: none; }
-  }
-
-  .mag { display: inline-block; }
+  @media (max-width: 900px) { .cv-selector { grid-template-columns: minmax(0, 1fr); } .cv-highlights { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .cv-page { padding: calc(var(--nav-h) + 2.5rem) 0 4.5rem; } .cv-embed { height: 520px; } }
+  @media print { .site-header, .cv-header, .cv-selector, .cv-toolbar, .cv-highlights, footer { display: none; } }
 </style>
-<link rel="stylesheet" href="/site-navigation.css?v=2">
+<link rel="stylesheet" href="/site-navigation.css?v=3">
+<link rel="stylesheet" href="/site-pages.css?v=1">
 <link rel="canonical" href="https://mustansar.loc.cc/cv">
 </head>
 <body>
-
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<canvas id="bg-canvas"></canvas>
 
 <!-- NAV -->
 <div data-site-header></div>
@@ -412,49 +80,43 @@
   <!-- Header -->
   <div class="cv-header">
     <div class="cv-header-left">
-      <span class="cv-page-tag">Curriculum Vitae</span>
       <h1 class="cv-page-title">Mustansar <em>Mahmood</em></h1>
-      <p class="cv-page-sub">Content Marketing Manager &amp; Senior SEO Writer · Lahore, Pakistan</p>
+      <p class="cv-page-sub">Organic Growth Strategist in Lahore, Pakistan. Pick the version that fits your role.</p>
     </div>
     <div class="cv-actions">
-      <span class="mag">
-        <button class="btn-print" onclick="printCV()">
-          🖨 Print Active CV
+      <button class="btn-print" onclick="printCV()">
+          Print this CV
         </button>
-      </span>
     </div>
   </div>
 
   <!-- CV Role Selector -->
   <div class="cv-selector">
 
-    <div class="cv-role-card active" data-pdf="cv-content-lead.pdf" onclick="selectCV(this)">
-      <span class="cv-role-tag">Management &amp; Leadership</span>
-      <div class="cv-role-title">Content Manager &amp; SEO Lead</div>
+    <div class="cv-role-card active" data-pdf="cv-content-lead.pdf">
+      <h2 class="cv-role-title">Content Manager &amp; SEO Lead</h2>
       <p class="cv-role-desc">Best for content management, team lead, and editorial director roles. Highlights team-building, SOPs, and client delivery.</p>
       <div class="cv-role-actions">
-        <button class="cv-btn-view" onclick="event.stopPropagation();selectCV(this.closest('.cv-role-card'))">👁 View CV</button>
-        <a href="cv-content-lead.pdf" download class="cv-btn-dl" onclick="event.stopPropagation()">⬇ Download</a>
+        <button type="button" class="cv-btn-view" aria-pressed="true" onclick="selectCV(this.closest('.cv-role-card'))">View this CV</button>
+        <a href="cv-content-lead.pdf" download class="cv-btn-dl">Download</a>
       </div>
     </div>
 
-    <div class="cv-role-card" data-pdf="cv-content-writer.pdf" onclick="selectCV(this)">
-      <span class="cv-role-tag">Writing &amp; Editorial</span>
-      <div class="cv-role-title">Senior SEO &amp; Content Writer</div>
+    <div class="cv-role-card" data-pdf="cv-content-writer.pdf">
+      <h2 class="cv-role-title">Senior SEO &amp; Content Writer</h2>
       <p class="cv-role-desc">Best for writing-focused, editorial, and SEO content roles. Highlights 300+ articles, healthcare &amp; SaaS expertise, and rankings.</p>
       <div class="cv-role-actions">
-        <button class="cv-btn-view" onclick="event.stopPropagation();selectCV(this.closest('.cv-role-card'))">👁 View CV</button>
-        <a href="cv-content-writer.pdf" download class="cv-btn-dl" onclick="event.stopPropagation()">⬇ Download</a>
+        <button type="button" class="cv-btn-view" aria-pressed="false" onclick="selectCV(this.closest('.cv-role-card'))">View this CV</button>
+        <a href="cv-content-writer.pdf" download class="cv-btn-dl">Download</a>
       </div>
     </div>
 
-    <div class="cv-role-card" data-pdf="cv-strategist.pdf" onclick="selectCV(this)">
-      <span class="cv-role-tag">Strategy &amp; Growth</span>
-      <div class="cv-role-title">Content-Led Growth Strategist</div>
+    <div class="cv-role-card" data-pdf="cv-strategist.pdf">
+      <h2 class="cv-role-title">Content-Led Growth Strategist</h2>
       <p class="cv-role-desc">Best for strategy, growth, and SEO/AEO/GEO roles. Highlights 1M+ organic visits, 900+ leads, and cross-channel content systems.</p>
       <div class="cv-role-actions">
-        <button class="cv-btn-view" onclick="event.stopPropagation();selectCV(this.closest('.cv-role-card'))">👁 View CV</button>
-        <a href="cv-strategist.pdf" download class="cv-btn-dl" onclick="event.stopPropagation()">⬇ Download</a>
+        <button type="button" class="cv-btn-view" aria-pressed="false" onclick="selectCV(this.closest('.cv-role-card'))">View this CV</button>
+        <a href="cv-strategist.pdf" download class="cv-btn-dl">Download</a>
       </div>
     </div>
 
@@ -464,14 +126,12 @@
   <div class="cv-viewer-wrap">
     <div class="cv-toolbar">
       <div class="cv-toolbar-info">
-        <div class="cv-toolbar-dot"></div>
-        <span class="cv-toolbar-label">CV &nbsp;·&nbsp;</span>
         <span class="cv-toolbar-name" id="cv-active-label">Content Manager &amp; SEO Lead</span>
       </div>
       <div class="cv-toolbar-actions">
-        <a href="cv-content-lead.pdf" download class="cv-tb-btn" id="cv-dl-btn">⬇ Download</a>
-        <button onclick="printCV()" class="cv-tb-btn">🖨 Print</button>
-        <a href="cv-content-lead.pdf" target="_blank" class="cv-tb-btn" id="cv-open-btn">↗ Open</a>
+        <a href="cv-content-lead.pdf" download class="cv-tb-btn" id="cv-dl-btn">Download</a>
+        <button onclick="printCV()" class="cv-tb-btn">Print</button>
+        <a href="cv-content-lead.pdf" target="_blank" class="cv-tb-btn" id="cv-open-btn">Open</a>
       </div>
     </div>
     <iframe
@@ -483,29 +143,25 @@
     ></iframe>
     <div class="cv-fallback" id="cv-fallback">
       <p>Your browser doesn't support inline PDF viewing.</p>
-      <a href="cv-content-lead.pdf" download class="btn-download" id="cv-fallback-dl">⬇ Download CV Instead</a>
+      <a href="cv-content-lead.pdf" download class="btn-download" id="cv-fallback-dl">Download CV Instead</a>
     </div>
   </div>
 
   <!-- Quick stats strip -->
   <div class="cv-highlights">
     <div class="cv-highlight-card">
-      <div class="cv-hl-icon">✍️</div>
       <div class="cv-hl-val">300+</div>
       <div class="cv-hl-label">Articles &amp; pages written</div>
     </div>
     <div class="cv-highlight-card">
-      <div class="cv-hl-icon">👥</div>
       <div class="cv-hl-val">15</div>
       <div class="cv-hl-label">Writers hired &amp; managed</div>
     </div>
     <div class="cv-highlight-card">
-      <div class="cv-hl-icon">📈</div>
       <div class="cv-hl-val">2x</div>
       <div class="cv-hl-label">Organic traffic growth</div>
     </div>
     <div class="cv-highlight-card">
-      <div class="cv-hl-icon">💰</div>
       <div class="cv-hl-val">$40k+</div>
       <div class="cv-hl-label">Email sales generated</div>
     </div>
@@ -515,30 +171,27 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Mustansar Mahmood</div>
-  <ul class="footer-links">
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="portfolio.html">Portfolio</a></li>
-    <li><a href="guides.html">Guides</a></li>
-    <li><a href="cv.html">CV</a></li>
-    <li><a href="growth-expert.html">Growth Expert</a></li>
-  </ul>
   <div class="social-links">
-    <a href="https://linkedin.com/in/mustansar-mahmood" target="_blank" class="social-link" title="LinkedIn">in</a>
-    <a href="https://wa.me/923000853448" target="_blank" class="social-link" title="WhatsApp">W</a>
-    <a href="mailto:itsmustansarmahmood@gmail.com" class="social-link" title="Email">@</a>
+    <a href="https://linkedin.com/in/mustansar-mahmood" target="_blank" class="social-link" aria-label="LinkedIn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://wa.me/923000853448" target="_blank" class="social-link" aria-label="WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a href="mailto:itsmustansarmahmood@gmail.com" class="social-link" aria-label="Email">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+    </a>
   </div>
   <p class="footer-copy">© 2026 Mustansar Mahmood. All rights reserved.</p>
 </footer>
 
 <script>
-/* THEME */
 
 /* CV SELECTOR */
 function selectCV(card){
   document.querySelectorAll('.cv-role-card').forEach(c=>c.classList.remove('active'));
   card.classList.add('active');
+  document.querySelectorAll('.cv-btn-view').forEach(b=>b.setAttribute('aria-pressed',String(card.contains(b))));
   const pdf=card.getAttribute('data-pdf');
   const label=card.querySelector('.cv-role-title').textContent;
   const frame=document.getElementById('cv-embed-frame');
@@ -564,98 +217,6 @@ function printCV(){
   window.open(pdf,'_blank');
 }
 
-/* SCROLL PROGRESS */
-
-/* CURSOR */
-const dot=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
-let cx=-200,cy=-200,rx=-200,ry=-200;
-document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
-(function loop(){
-  if(dot){dot.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;}
-  rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;
-  if(ring){ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;}
-  requestAnimationFrame(loop);
-})();
-document.querySelectorAll('a,button,.cv-highlight-card,.cv-role-card,.social-link').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
-});
-
-/* MAGNETIC */
-document.querySelectorAll('.mag').forEach(w=>{
-  w.addEventListener('mousemove',e=>{
-    const r=w.getBoundingClientRect();
-    const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-    w.style.transform=`translate(${dx*0.28}px,${dy*0.28}px)`;
-  });
-  w.addEventListener('mouseleave',()=>{
-    w.style.transition='transform 0.5s cubic-bezier(0.22,1,0.36,1)';
-    w.style.transform='translate(0,0)';
-    setTimeout(()=>w.style.transition='',500);
-  });
-});
-
-/* CV HIGHLIGHT CARD TILT */
-document.querySelectorAll('.cv-highlight-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
-    card.style.transform=`perspective(500px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-3px) translateZ(6px)`;
-  });
-  card.addEventListener('mouseleave',()=>{
-    card.style.transition='transform 0.5s cubic-bezier(0.22,1,0.36,1)';
-    card.style.transform='none';
-    setTimeout(()=>card.style.transition='',500);
-  });
-});
-
-/* BG CANVAS */
-(function(){
-  const cv=document.getElementById('bg-canvas');
-  const ctx=cv.getContext('2d');
-  let W,H;
-  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
-  resize();window.addEventListener('resize',resize);
-  const words=['SEO','#1','RANK','WRITE','BLOG','COPY','LEAD','EDIT','SERP','CTR','KPI','CRO','DRAFT','LINK','H1','ROI','TEAM','GROW'];
-  const particles=[];
-  for(let i=0;i<32;i++){
-    const isW=Math.random()>0.45;
-    particles.push({
-      x:Math.random()*1600,y:Math.random()*1000,
-      vx:(Math.random()-.5)*0.22,vy:(Math.random()-.5)*0.22,
-      alpha:Math.random()*0.09+0.03,
-      size:isW?(Math.random()*6+8):(Math.random()*3+2),
-      word:isW?words[Math.floor(Math.random()*words.length)]:null,
-      rot:Math.random()*Math.PI*2,rotV:(Math.random()-.5)*0.003
-    });
-  }
-  let mx=800,my=500;
-  window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-  function isDark(){return document.documentElement.getAttribute('data-theme')==='dark';}
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    const aC=isDark()?'224,48,53':'193,39,45';
-    const gC=isDark()?'109,184,116':'141,202,147';
-    particles.forEach(p=>{
-      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;
-      if(p.x<-80)p.x=W+80;if(p.x>W+80)p.x=-80;
-      if(p.y<-80)p.y=H+80;if(p.y>H+80)p.y=-80;
-      const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
-      if(d<140){const f=(140-d)/140*0.45;p.x+=(dx/d)*f;p.y+=(dy/d)*f;}
-      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.alpha;
-      if(p.word){
-        ctx.font=`600 ${p.size}px 'Plus Jakarta Sans',sans-serif`;
-        ctx.fillStyle=`rgba(${aC},1)`;ctx.fillText(p.word,0,0);
-      } else {
-        ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);
-        ctx.fillStyle=`rgba(${gC},1)`;ctx.fill();
-      }
-      ctx.restore();
-    });
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
 </script>
 </body>
 </html>
