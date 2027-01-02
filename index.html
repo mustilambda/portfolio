@@ -131,6 +131,9 @@
     .byline { margin-bottom: 1rem; }
     .hero-sub { margin: 1rem 0 1.5rem; }
     .hero .actions .btn { flex: 1 1 100%; }
+    /* Show the left half of the capture at a readable size */
+    .proof-lootbar { aspect-ratio: 476 / 347; }
+    .proof-lootbar img { width: 196%; max-width: none; }
     .proof .mark-wide { display: none; }
     .proof .mark-small { display: block; }
   }
@@ -174,13 +177,10 @@
 
     <figure>
       <p class="result-claim"><strong>900+</strong> <span>leads for LootBar from one organic search project</span></p>
-      <div class="proof">
-        <picture>
-          <source media="(max-width: 600px)" srcset="case-study-assets/lootbar-seo-performance-mobile.jpg" width="780" height="570">
-          <img src="case-study-assets/lootbar-seo-performance.jpg" width="1400" height="520" fetchpriority="high" alt="LootBar SEO dashboard showing 100K organic traffic, up 67%, and 3.2K organic keywords">
-        </picture>
+      <div class="proof proof-lootbar">
+        <img src="case-study-assets/lootbar-seo-performance.jpg" width="933" height="347" fetchpriority="high" alt="LootBar SEO dashboard showing 100K organic traffic, up 67%, and 3.2K organic keywords">
         <svg class="mark-wide" viewBox="0 0 2048 760" stroke-width="9" aria-hidden="true"><path d="M905 262C800 232 610 234 566 288c-34 48 60 84 190 82 120-2 196-32 180-78-14-38-120-58-236-50"/></svg>
-        <svg class="mark-small" viewBox="0 0 1040 760" stroke-width="9" aria-hidden="true"><path d="M905 262C800 232 610 234 566 288c-34 48 60 84 190 82 120-2 196-32 180-78-14-38-120-58-236-50"/></svg>
+        <svg class="mark-small" viewBox="0 0 1045 762" stroke-width="9" aria-hidden="true"><path d="M905 262C800 232 610 234 566 288c-34 48 60 84 190 82 120-2 196-32 180-78-14-38-120-58-236-50"/></svg>
       </div>
       <figcaption>SEO dashboard for the project, showing 100K organic traffic. I added the red mark. The lead count is reported separately.</figcaption>
     </figure>
